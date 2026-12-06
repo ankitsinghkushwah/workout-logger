@@ -121,7 +121,7 @@ nav button.on{color:var(--acc)}
 .pip{width:100%;height:auto;overflow:visible;display:block}
 .pip .a{display:none}
 .s-idle .a-idle,.s-lift .a-lift,.s-rest .a-rest,.s-cheer .a-cheer,.s-sleep .a-sleep{display:inline}
-.s-sleep .eo,.s-cheer .eo,.s-cheer .mo,.s-lift .mo{display:none}
+.s-sleep .eo,.s-cheer .eo,.s-cheer .mo,.s-lift .mo,.s-sleep .gl{display:none}
 .pip .eo{transform-origin:50px 67px;animation:blink 4.2s infinite}
 @keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
 .pip .bd{transform-origin:50px 100px}
@@ -194,6 +194,31 @@ body.docked main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
 @keyframes tin{from{transform:translateY(-30px);opacity:0}}
 @keyframes tout{to{transform:translateY(-30px);opacity:0}}
 #fx{position:fixed;inset:0;z-index:58;pointer-events:none;width:100%;height:100%}
+/* daily set flow */
+.readyb{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.readyb .rdi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--acc);color:var(--onacc)}
+.readyb .rdi svg{width:28px;height:28px}
+.readyb b{display:block;font-size:20px;line-height:1.2;margin:2px 0}
+.ready{border:1.5px solid var(--acc)}
+.yn{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.why{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chev{color:var(--mut);font-size:24px;line-height:1;transition:transform .2s;text-align:center}
+.exrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;min-height:48px;color:inherit}
+.exn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700}
+.exm b{display:block;font-size:16.5px;line-height:1.2}.exm small{color:var(--mut);font-size:14px}
+.st-done .exn{background:var(--ok);color:#fff}.st-part .exn{background:var(--acc2);color:var(--acc)}.st-skip{opacity:.62}.st-skip .exm b{text-decoration:line-through}
+.open .chev{transform:rotate(90deg)}
+.exb{margin-top:8px;animation:up .25s both}
+.tip{font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0 4px}
+.pvlist .exrow{grid-template-columns:34px minmax(0,1fr) 18px}
+.pvlist .exc{margin-bottom:8px}
+.evb{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,var(--acc2),transparent);border:1.5px solid var(--acc)}
+.evb svg{width:30px;height:30px;color:var(--gold);flex:none}
+.ward{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.ward button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;padding:6px}
+.ward button.on{border-color:var(--acc);background:var(--acc2)}
+.ward button:disabled{opacity:.45;cursor:default}
+.ward small{display:block;color:var(--mut);font-size:12px;font-weight:400}
 /* themes */
 #skinbtn{background:#ffffff1c;border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:inherit;flex:none}
 #skinbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
@@ -247,6 +272,24 @@ const EX = {
   stair:{n:'Stair machine',t:'c',met:9,min:20,r:'15-20 min, steady'},
   run:{n:'Easy run',t:'c',run:1,met:9,min:40,r:'see build-up plan'},
   pushup:{n:'Push-ups',t:'bw',s:3,r:'close to failure',rest:60,met:4,min:5},
+  chintuck:{n:'Chin tucks',t:'bw',s:2,r:'10, hold 3 s',rest:30,met:2,min:3},
+  tablerow:{n:'Table row (or band row)',t:'bw',s:3,r:'8-12',rest:60,met:4,min:5},
+  pike:{n:'Pike push-up',t:'bw',s:3,r:'6-10',rest:60,met:4,min:5},
+  pullapart:{n:'Band pull-apart',t:'bw',s:2,r:'15',rest:30,met:3,min:3},
+  superman:{n:'Superman hold',t:'time',s:2,r:'30 s',rest:30,met:3,min:3},
+  squatbw:{n:'Bodyweight squat (3 s down)',t:'bw',s:3,r:'15-20',rest:60,met:5,min:5},
+  revlunge:{n:'Reverse lunge',t:'bw',s:3,r:'10 per leg',rest:60,met:5,min:6},
+  glute:{n:'Glute bridge',t:'bw',s:3,r:'12-15',rest:45,met:3.5,min:4},
+  wallsit:{n:'Wall sit',t:'time',s:2,r:'45 s',rest:60,met:4,min:3},
+  calfbw:{n:'Single-leg calf raise',t:'bw',s:3,r:'12-15 per leg',rest:45,met:3,min:4},
+  deadbug:{n:'Dead bug',t:'bw',s:3,r:'10 per side',rest:45,met:3,min:4},
+  sideplank:{n:'Side plank',t:'time',s:2,r:'30 s per side',rest:30,met:3.5,min:3},
+  jacks:{n:'Jumping jacks',t:'time',s:3,r:'45 s',rest:30,met:7,min:3},
+  splitsq:{n:'Split squat',t:'bw',s:3,r:'10 per leg',rest:60,met:5,min:6},
+  mclimb:{n:'Mountain climbers',t:'time',s:3,r:'30 s',rest:30,met:7,min:3},
+  walk:{n:'Brisk walk',t:'c',walk:1,met:4.3,min:30,r:'30 min, brisk pace'},
+  walklong:{n:'Long walk',t:'c',walk:1,met:4,min:45,r:'45+ min, easy pace'},
+  stretch:{n:'Stretch & mobility',t:'c',met:2.5,min:10,r:'10 min: chest, hips, hamstrings, calves'},
 };
 const PLAN = {
   MON:{n:'Monday',d:'Chest, back & abs',ex:['dbbench','row1','negpull','dips','backext','hkr','sidebend','abwheel','intervals']},
@@ -254,8 +297,69 @@ const PLAN = {
   FRI:{n:'Friday',d:'Legs',ex:['squat','rdl','lunge','calf','stair']},
   SAT:{n:'Saturday',d:'Run day',ex:['run']},
   REST:{n:'Rest day',d:'Push-ups',ex:['pushup']},
+  HA:{n:'Home',d:'Upper body & posture',ex:['chintuck','pushup','tablerow','pike','pullapart','superman','plank']},
+  HB:{n:'Home',d:'Legs & core',ex:['squatbw','revlunge','glute','wallsit','calfbw','deadbug','sideplank']},
+  HC:{n:'Home',d:'Full-body circuit',ex:['jacks','pushup','splitsq','tablerow','mclimb','glute','plank']},
+  HWALK:{n:'Home',d:'Walk & mobility',ex:['walk','pullapart','chintuck','stretch']},
+  HLONG:{n:'Home',d:'Long walk',ex:['walklong','stretch']},
+  HREST:{n:'Home',d:'Recovery',ex:['chintuck','stretch']},
 };
 const DOW = ['REST','MON','REST','WED','REST','FRI','SAT'];
+// Home mode: off work and away from the gym
+const HOME_FROM = '2026-12-14', HOME_TO = '2027-01-30';
+const HOME_DOW = ['HREST','HA','HWALK','HB','HWALK','HC','HLONG'];
+const RESTISH = new Set(['REST','HREST']), GYM = new Set(['MON','WED','FRI','SAT']);
+const GYM_PLANS = ['MON','WED','FRI','SAT','REST'], HOME_PLANS = ['HA','HB','HC','HWALK','HLONG','HREST'];
+const CUE = {
+  dbbench:'Shoulder blades pinched, feet planted. Lower to chest level, press up and slightly in.',
+  row1:'Knee and hand on the bench, back flat. Pull the dumbbell to your hip.',
+  negpull:'Step up so your chin is over the bar, then lower over 5 slow seconds.',
+  dips:'Lean slightly forward, go down only until your upper arms are level.',
+  backext:'Hips on the pad, lower slowly, rise until your body is straight.',
+  hkr:'No swinging. Curl your pelvis up as your knees rise.',
+  sidebend:'Bend toward the dumbbell, pull back up with your side abs.',
+  abwheel:'Roll out only as far as your lower back stays flat.',
+  intervals:'Warm up 3 min, then 1 min at 9 km/h + 30 s sprint, repeat.',
+  ohp:'Back against the bench. Press up without arching, lower to ear height.',
+  lateral:'Slight bend in the elbows, raise to shoulder height. Go light.',
+  reardelt:'Hinge forward, flat back, raise light dumbbells out to the sides.',
+  facepull:'Pull the band to your face, elbows high, hands by your ears.',
+  shrug:'Chin tucked. Shoulders straight up to your ears, squeeze 1 s.',
+  curl:'Elbows pinned to your sides. No swinging, 2 s down.',
+  hammer:'Thumbs up, elbows at your sides, lower slowly.',
+  plank:'Elbows under shoulders, squeeze glutes, ribs down.',
+  easy:'Conversational pace: easy jog or brisk incline walk.',
+  squat:'Brace, sit down between your heels, chest up, knees over toes.',
+  rdl:'Soft knees, push your hips back, weights close to your legs.',
+  lunge:'Long step, back knee nearly to the floor, step through.',
+  calf:'Full stretch at the bottom, rise high, pause 1 s.',
+  stair:'Steady pace, stand tall, hands light on the rails.',
+  run:'Chatting pace. 1% incline is kinder on your joints.',
+  pushup:'Hands just wider than shoulders, body in one straight line.',
+  chintuck:'Glide your head straight back into a double chin. Eyes level.',
+  tablerow:'Lie under a sturdy table, grip the edge, pull your chest up to it. Or row a band tied to a door.',
+  pike:'Hips high in an upside-down V, lower your head toward the floor between your hands.',
+  pullapart:'Arms straight at chest height, pull the band apart by squeezing your shoulder blades. A towel works too.',
+  superman:'Lie face down, lift arms and legs a few cm off the floor, chin tucked.',
+  squatbw:'Take 3 s to go down, stand up normally. Chest up, knees over toes.',
+  revlunge:'Step back, lower the back knee toward the floor, push through the front heel.',
+  glute:'Lie on your back, feet flat, squeeze your glutes to lift your hips. Pause at the top.',
+  wallsit:'Back flat on the wall, thighs as close to level as you can.',
+  calfbw:'On a step, one leg at a time. Full stretch, rise high.',
+  deadbug:'Lower back pressed down, breathe out as you extend the opposite arm and leg.',
+  sideplank:'Elbow under shoulder, body in a straight line, hips up.',
+  jacks:'Light on your feet. Step side to side if your knees prefer it.',
+  splitsq:'One foot forward, one back. Lower straight down, then up.',
+  mclimb:'Hands under shoulders, drive your knees toward your chest one at a time.',
+  walk:'Brisk enough to breathe a bit harder, still able to talk.',
+  walklong:'Easy pace, enjoy it. Stand tall, chin tucked.',
+  stretch:'Doorway chest stretch, hip flexors, hamstrings, calves. 30 s each.',
+};
+const isHome = ds => ds >= HOME_FROM && ds <= HOME_TO;
+const planFor = ds => (isHome(ds) ? HOME_DOW : DOW)[parse(ds).getDay()];
+function weekTarget(ws) { let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(parse(ws)); d.setDate(d.getDate() + i); if (!RESTISH.has(planFor(iso(d)))) n++; } return n; }
+function homeWeek(ws) { let n = 0; for (let i = 0; i < 7; i++) { const d = new Date(parse(ws)); d.setDate(d.getDate() + i); if (isHome(iso(d))) n++; } return n >= 4; }
+const dayName = ds => parse(ds).toLocaleDateString(undefined, {weekday:'long'});
 const DEF = {goal:75, start:85, kcal:2050, protein:150, steps:8000};
 
 // ---------------- state ----------------
@@ -269,7 +373,7 @@ const today = () => iso(new Date());
 const fmtD = s => parse(s).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 const num = v => { const x = parseFloat(String(v).replace(',','.')); return isFinite(x) ? x : 0; };
 const r1 = x => Math.round(x*10)/10;
-try { const d = localStorage.getItem('liftlog-draft'); if (d) S.draft = JSON.parse(d); } catch(e) {}
+try { const d = localStorage.getItem('liftlog-draft'); if (d) { S.draft = JSON.parse(d); if (S.draft.open == null) S.draft.open = 0; } } catch(e) {}
 const saveDraft = () => { try { S.draft ? localStorage.setItem('liftlog-draft', JSON.stringify(S.draft)) : localStorage.removeItem('liftlog-draft'); } catch(e) {} };
 
 // body weight: latest weigh-in on or before a date
@@ -282,6 +386,7 @@ function itemKcal(it, bw) {
   if (e.t === 'c') {
     if (!it.d) return 0;
     if (e.run && num(it.km) > 0) return Math.round(bw * num(it.km));
+    if (e.walk && num(it.km) > 0) return Math.round(0.5 * bw * num(it.km));
     return Math.round(e.met * bw * num(it.min) / 60);
   }
   const done = it.sets.filter(s => s.d).length;
@@ -538,10 +643,10 @@ const rangeChips = (cur, act) => `<div class="chips" role="group">${[['W','Week'
 
 function weekInfo() {
   const ws = iso(weekStart(new Date()));
-  const done = S.sessions.filter(s => s.date >= ws && s.plan !== 'REST').length;
+  const done = S.sessions.filter(s => s.date >= ws && !RESTISH.has(s.plan)).length;
   const kcal = S.sessions.filter(s => s.date >= ws).reduce((a,s)=>a+num(s.kcal),0);
   let posture = 0; for (const k in S.days) if (k >= ws && S.days[k].posture) posture++;
-  return {done, kcal, posture};
+  return {done, kcal, posture, target: weekTarget(ws)};
 }
 function avg7(date) {
   const d0 = parse(date); const vals = [];
@@ -552,7 +657,7 @@ function avg7(date) {
 
 // ---------------- game: XP, levels, challenges, badges ----------------
 S.ver = 0; S.base = null; S.lastTab = '';
-const XPR = {set:5, workout:50, pr:25, twist:30, kg:10, habit:15, quest:20, chal:100};
+const XPR = {set:5, workout:50, pr:25, twist:30, kg:10, habit:15, quest:20, chal:100, boss:300};
 const TITLES = ['Rookie','Regular','Grinder','Iron apprentice','Iron knight','Steel warrior','Titan','Legend'];
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const wkOf = ds => iso(weekStart(parse(ds)));
@@ -566,13 +671,21 @@ const topVal = it => { const e = EX[it.k]; return !e || e.t === 'c' ? 0 : METRIC
 const fmtT = sec => Math.floor(sec/60) + ':' + pad(sec % 60);
 
 const TWISTS = {
-  MON:['Tempo bench: take 3 slow seconds to lower every rep','Finisher: 30 push-ups in as few sets as you can','Pause rows: hold each rep for 1 s at the top','Add one extra set of pull-up negatives','Slow dips: 3 s down on every rep'],
-  WED:['Drop set: on your last lateral raise set, go lighter and keep going','21s: on your last curl set do 7 bottom-half, 7 top-half, 7 full reps','Plank finisher: one max-effort hold at the end','Superset curls and hammer curls with no rest between','Face pulls: squeeze for 2 s at your ears'],
-  FRI:['Pause squats: hold 2 s at the bottom of every rep','Slow Romanian deadlifts: 3 s on the way down','Wall-sit finisher: one max hold','Calf raises: pause 1 s at the top and bottom','Lunges: 2 extra steps per leg'],
-  SAT:['Negative split: run the second half a bit faster than the first','Add four 20 s pickups in the last 10 minutes','Finish with a 5 min walk and a calf stretch','Run 10 minutes without looking at the screen','Set a 2% incline for the middle 10 minutes'],
-  REST:['Do one extra set of push-ups','Spread 3 rounds of chin tucks through the day','Take a 20 minute walk after dinner'],
+  MON:['Tempo bench: take 3 slow seconds to lower every rep','Finisher: 30 push-ups in as few sets as you can','Pause rows: hold each rep for 1 s at the top','Add one extra set of pull-up negatives','Slow dips: 3 s down on every rep','Bench pause: hold 1 s with the dumbbells at your chest','Rows: add 1 rep to every set compared with last time','Pull-up negatives: make each one last 7 seconds','Finisher: 60 s dead hang from the pull-up bar','Superset back extensions with a plank, no rest between','Knee raises: hold the top of each rep for 2 s','Bench: use the next dumbbell up for your first set only','Rows: add a 2 s squeeze at the top','Finisher: 3 rounds of 10 push-ups + 20 s plank','Side bends: 3 s hold at the bottom','Rest 15 s less between sets today','Ab wheel: add 2 reps to each set','Dips: add a third set','Finisher: 50 band pull-aparts in as few sets as you can','Pull-up negatives: 2 s hold at the top before lowering'],
+  WED:['Drop set: on your last lateral raise set, go lighter and keep going','21s: on your last curl set do 7 bottom-half, 7 top-half, 7 full reps','Plank finisher: one max-effort hold at the end','Superset curls and hammer curls with no rest between','Face pulls: squeeze for 2 s at your ears','Shoulder press: 3 s down on every rep','Lateral raises: pause 1 s at the top','Shrugs: hold 3 s at the top of every rep','Rear-delt fly: add a fourth set','Curls: one arm at a time, slow and strict','Finisher: 100 band pull-aparts, any number of sets','Shoulder press: standing instead of seated, a bit lighter','Hammer curls: 3 s on the way down','Plank: add 15 s to each hold','Face pulls: add a third set','Lateral raises: finish the last set with partial reps','Rest 15 s less between sets today','Curls: add 1 rep to every set','Finisher: 2 minutes of slow, light shrugs','Pull-up negatives: 3 sets of 3, each lasting 8 s'],
+  FRI:['Pause squats: hold 2 s at the bottom of every rep','Slow Romanian deadlifts: 3 s on the way down','Wall-sit finisher: one max hold','Calf raises: pause 1 s at the top and bottom','Lunges: 2 extra steps per leg','Squats: add a back-off set at 80% of your working weight','Romanian deadlifts: hold 2 s at the stretch','Calf raises: one leg at a time','Stair machine: last 3 minutes at a faster pace','Squats: 1.5 reps (down, half up, down, up)','Finisher: 30 bodyweight squats, controlled','Lunges: hold the dumbbells at your shoulders','Squats: add 1 rep to every set','Romanian deadlifts: single-leg with a light dumbbell','Finisher: 3 × 20 s squat pulses','Rest 15 s less between sets today','Stair machine: 2 min faster, 1 min easy, repeat','Calf raises: add a fourth set','Squats: 3 s down on every rep','Finisher: 60 s glute bridge hold'],
+  SAT:['Negative split: run the second half a bit faster than the first','Add four 20 s pickups in the last 10 minutes','Finish with a 5 min walk and a calf stretch','Run 10 minutes without looking at the screen','Set a 2% incline for the middle 10 minutes','Run 5 minutes longer than last week','Hold one steady pace the whole run','Every 10 minutes, run 1 minute slightly faster','Focus on quick, light steps the whole way','Last 5 minutes: steady and strong','Use a 1% incline for the whole run','Breathe in for 3 steps, out for 3','Add a 5 minute walk warm-up first','Count your steps for 1 minute: aim for about 165','Run-walk: 9 min run, 1 min walk','Finish with 2 minutes of walking and a hamstring stretch','Run the middle third at a slightly harder effort','Try running outside instead of the treadmill','Relax your shoulders every time you check the time','Put on a favourite album and run easy until it ends'],
+  HA:['Push-ups: 3 s down on every rep','Add one extra set of table rows','Finisher: max push-ups in 60 s','Pike push-ups: pause 1 s at the bottom','Superman: add 10 s to each hold','Plank with shoulder taps for the last set','Chin tucks: hold each for 5 s','Push-ups: one set with your feet on a step'],
+  HB:['Squats: pause 2 s at the bottom','Wall sit: add 15 s to each hold','Single-leg glute bridges for the last set','Lunges: 3 s down on every rep','Calf raises: 1 s pause at the top','Finisher: 50 squats in as few sets as you can','Dead bug: 2 s pause when fully extended','Side plank: add 5 hip lifts per side'],
+  HC:['Do the whole circuit a second time','Add 10 s to every timed exercise','Push-ups: 2 more reps per set','Mountain climbers: slow and controlled','Finisher: 1 more minute of jumping jacks','Split squats: 3 s down','Rest 15 s less between exercises','Finish with 2 extra minutes of stretching'],
+  HWALK:['Add five brisk 1-minute bursts','Find a hill or stairs and climb them twice','Walk 5 minutes longer than last time','Take a route you have never walked','Posture walk: tall chest and chin tucked the whole way','No phone for the first 10 minutes','Finish with 20 calf raises on a step','100 steps easy, 100 steps fast, repeat'],
+  HLONG:['Make it 10 minutes longer','Include a hill or some stairs','Walk to a café or viewpoint and back','Stretch for 5 minutes at the halfway point','Bring someone along','Last 10 minutes at a brisk pace','Try a new route','Take 5 photos of nice views on the way'],
+  REST:['Do one extra set of push-ups','Spread 3 rounds of chin tucks through the day','Take a 20 minute walk after dinner','10 minutes of stretching before bed','5 minutes of slow breathing','Massage or foam-roll your legs','Go to bed 30 minutes earlier','Doorway chest stretch, 3 × 30 s'],
 };
-const twistFor = (plan, ws) => { const a = TWISTS[plan] || TWISTS.REST; return a[hash(ws + plan) % a.length]; };
+TWISTS.HREST = TWISTS.REST;
+const W0 = new Date(2026, 11, 7);
+const weekNo = ws => Math.round((parse(ws) - W0) / (7 * 864e5));
+const twistFor = (plan, ws) => { const a = TWISTS[plan] || TWISTS.REST, w = weekNo(ws), n = (GYM.has(plan) && w >= 8 ? w - 7 : w) + (hash(plan) % a.length); return a[((n % a.length) + a.length) % a.length]; };
 
 const QUESTS = [
   {id:'kg', t:() => 'Weigh in this morning', f:d => !!d.kg, i:'scale'},
@@ -583,37 +696,78 @@ const QUESTS = [
 const questFor = date => QUESTS[hash('q' + date) % QUESTS.length];
 
 function chalFor(ws) {
-  const we = iso(addDays(parse(ws), 7)), lws = iso(addDays(parse(ws), -7));
+  const we = iso(addDays(parse(ws), 7)), lws = iso(addDays(parse(ws), -7)), home = homeWeek(ws), wt = weekTarget(ws);
   const W = S.sessions.filter(x => x.date >= ws && x.date < we), LW = S.sessions.filter(x => x.date >= lws && x.date < ws), B = S.sessions.filter(x => x.date < ws);
   const D = Object.values(S.days).filter(d => d.date >= ws && d.date < we);
-  const r = rng(hash('chal' + ws)), T = [];
+  const r = rng(hash('chal' + ws)), T = {};
   const its = (ss, k) => ss.flatMap(x => (x.items || []).filter(i => i.k === k).map(i => ({...i, date:x.date})));
-  T.push({id:'allfour', cat:'train', t:'Full house', d:'Complete all 4 workouts this week', target:4, prog:W.filter(x => x.plan !== 'REST').length});
+  const repsOf = (ss, ks) => ss.reduce((a, x) => a + (x.items || []).filter(i => ks.includes(i.k)).reduce((b, i) => b + doneSets(i).reduce((c, y) => c + num(y.r), 0), 0), 0);
+  const add = (mode, c) => { if (mode === 'any' || (mode === 'home') === home) T[c.id] = c; };
+  add('any', {id:'allfour', t:'Full house', d:`Complete all ${wt} planned sessions this week`, target:wt, prog:W.filter(x => !RESTISH.has(x.plan)).length});
   const cands = Object.keys(EX).filter(k => EX[k].t === 'w').map(k => { let bw = 0, br = 0;
     for (const it of its(B, k)) for (const st of doneSets(it)) { const w = num(st.w), rr = num(st.r); if (w > bw || (w === bw && rr > br)) { bw = w; br = rr; } }
     return {k, bw, br}; }).filter(c => c.bw > 0);
   if (cands.length) { const c = cands[Math.floor(r() * cands.length)]; let ok = 0;
     for (const it of its(W, c.k)) for (const st of doneSets(it)) if (num(st.w) > c.bw || (num(st.w) === c.bw && num(st.r) > c.br)) ok = 1;
-    T.push({id:'beat', cat:'train', t:'Beat your best', d:`${EX[c.k].n}: more than ${c.bw} kg, or ${c.bw} kg for ${c.br + 1}+ reps`, target:1, prog:ok}); }
-  const negs = ss => its(ss, 'negpull').reduce((a, it) => a + doneSets(it).reduce((b, x) => b + num(x.r), 0), 0);
-  { const tg = Math.max(12, negs(LW) + 2); T.push({id:'neg', cat:'train', t:'Negative energy', d:`Do ${tg} pull-up negative reps this week`, target:tg, prog:negs(W)}); }
+    add('gym', {id:'beat', t:'Beat your best', d:`${EX[c.k].n}: more than ${c.bw} kg, or ${c.bw} kg for ${c.br + 1}+ reps`, target:1, prog:ok}); }
+  { const tg = Math.max(12, repsOf(LW, ['negpull']) + 2); add('gym', {id:'neg', t:'Negative energy', d:`Do ${tg} pull-up negative reps this week`, target:tg, prog:repsOf(W, ['negpull'])}); }
   const vol = ss => ss.reduce((a, x) => a + (x.items || []).reduce((b, it) => EX[it.k]?.t === 'w' ? b + doneSets(it).reduce((c, y) => c + num(y.w)*num(y.r), 0) : b, 0), 0);
   { const lv = vol(LW); if (lv > 0) { const tg = Math.round(lv * 1.05 / 10) * 10;
-    T.push({id:'vol', cat:'train', t:'Heavier week', d:`Lift ${tg.toLocaleString()} kg of total volume, 5% more than last week`, target:tg, prog:Math.round(vol(W)), unit:'kg'}); } }
+    add('gym', {id:'vol', t:'Heavier week', d:`Lift ${tg.toLocaleString()} kg of total volume, 5% more than last week`, target:tg, prog:Math.round(vol(W)), unit:'kg'}); } }
   { const runs = its(B, 'run').sort((a, b) => b.date.localeCompare(a.date)); const tg = runs.length ? Math.round(num(runs[0].min) + 5) : 30;
-    T.push({id:'run', cat:'train', t:runs.length ? 'Go the distance' : 'First run', d:runs.length ? `Run for ${tg} min, 5 more than last time` : `Log a run of ${tg}+ minutes`, target:tg, prog:Math.max(0, ...its(W, 'run').map(i => num(i.min))), unit:'min'}); }
-  { const cm = W.reduce((a, x) => a + (x.items || []).reduce((b, it) => EX[it.k]?.t === 'c' ? b + num(it.min) : b, 0), 0);
-    T.push({id:'cardio', cat:'train', t:'Engine room', d:'Do 100 minutes of cardio this week', target:100, prog:Math.round(cm), unit:'min'}); }
-  T.push({id:'early', cat:'train', t:'Early bird', d:'Finish 3 workouts before 8 am', target:3, prog:W.filter(x => x.ts && new Date(x.ts).getHours() < 8 && iso(new Date(x.ts)) === x.date).length});
-  T.push({id:'twist', cat:'train', t:'Plot twist', d:'Complete 2 weekly twists', target:2, prog:W.filter(x => x.twist).length});
-  const cnt = f => D.filter(f).length;
-  T.push({id:'posture', cat:'habit', t:'Stand tall', d:'Do the posture routine on 5 days', target:5, prog:cnt(d => d.posture)});
-  T.push({id:'protein', cat:'habit', t:'Protein pro', d:`Hit ${S.set.protein} g of protein on 5 days`, target:5, prog:cnt(d => d.protein)});
-  T.push({id:'weigh', cat:'habit', t:'Check-in', d:'Weigh in on 5 mornings', target:5, prog:cnt(d => d.kg)});
-  T.push({id:'steps', cat:'habit', t:'Step it up', d:`Hit ${S.set.steps.toLocaleString()} steps on 4 days`, target:4, prog:cnt(d => num(d.steps) >= S.set.steps)});
-  const tr = shuffle(T.filter(x => x.cat === 'train'), r), hb = shuffle(T.filter(x => x.cat === 'habit'), r);
-  return [tr[0], hb[0], tr[1]].map(c => ({...c, prog:Math.min(c.prog, c.target), done:c.prog >= c.target}));
+    add('gym', {id:'run', t:runs.length ? 'Go the distance' : 'First run', d:runs.length ? `Run for ${tg} min, 5 more than last time` : `Log a run of ${tg}+ minutes`, target:tg, prog:Math.max(0, ...its(W, 'run').map(i => num(i.min))), unit:'min'}); }
+  const cmin = ss => ss.reduce((a, x) => a + (x.items || []).reduce((b, it) => EX[it.k]?.t === 'c' ? b + num(it.min) : b, 0), 0);
+  add('gym', {id:'cardio', t:'Engine room', d:'Do 100 minutes of cardio this week', target:100, prog:Math.round(cmin(W)), unit:'min'});
+  add('gym', {id:'sets60', t:'Set machine', d:'Tick 60 sets this week', target:60, prog:W.reduce((a, x) => a + (x.items || []).reduce((b, it) => b + doneSets(it).length, 0), 0)});
+  add('any', {id:'early', t:'Early bird', d:'Finish 3 sessions before 8 am', target:3, prog:W.filter(x => x.ts && new Date(x.ts).getHours() < 8 && iso(new Date(x.ts)) === x.date).length});
+  add('any', {id:'twist', t:'Plot twist', d:'Complete 2 weekly twists', target:2, prog:W.filter(x => x.twist).length});
+  add('any', {id:'clean', t:'No skips', d:'Finish 3 sessions without skipping an exercise', target:3, prog:W.filter(x => !RESTISH.has(x.plan) && !(x.skipped || []).length).length});
+  { const pb = Math.max(0, ...its(B, 'plank').flatMap(i => doneSets(i).map(y => num(y.r))));
+    if (pb > 0) add('any', {id:'plankpr', t:'Plank power', d:`Hold a plank longer than ${pb} s`, target:1, prog:its(W, 'plank').some(i => doneSets(i).some(y => num(y.r) > pb)) ? 1 : 0}); }
+  { const tg = Math.max(60, repsOf(LW, ['pushup']) + 10); add('home', {id:'pushups', t:'Push-up pile', d:`Do ${tg} push-ups this week`, target:tg, prog:repsOf(W, ['pushup'])}); }
+  { const km = W.reduce((a, x) => a + (x.items || []).filter(i => EX[i.k]?.walk).reduce((b, i) => b + num(i.km), 0), 0);
+    add('home', {id:'walkkm', t:'Explorer', d:'Walk 20 km this week (add km to your walks)', target:20, prog:Math.round(km), unit:'km'}); }
+  add('home', {id:'yes5', t:'Yes man', d:'Say yes and work out on 5 days', target:5, prog:new Set(W.map(x => x.date)).size});
+  { const wb = Math.max(0, ...its(B, 'wallsit').flatMap(i => doneSets(i).map(y => num(y.r))));
+    add('home', {id:'wallsit', t:'Wall of steel', d:wb ? `Hold a wall sit longer than ${wb} s` : 'Hold a wall sit for 60 s', target:1, prog:its(W, 'wallsit').some(i => doneSets(i).some(y => num(y.r) > (wb || 59))) ? 1 : 0}); }
+  add('home', {id:'core', t:'Core club', d:'Do 15 core sets (plank, side plank, dead bug, superman)', target:15, prog:W.reduce((a, x) => a + (x.items || []).filter(i => ['plank','sideplank','deadbug','superman'].includes(i.k)).reduce((b, i) => b + doneSets(i).length, 0), 0)});
+  const cnt = f => D.filter(f).length, H = {};
+  H.posture = {id:'posture', t:'Stand tall', d:'Do the posture routine on 5 days', target:5, prog:cnt(d => d.posture)};
+  H.protein = {id:'protein', t:'Protein pro', d:`Hit ${S.set.protein} g of protein on 5 days`, target:5, prog:cnt(d => d.protein)};
+  H.weigh = {id:'weigh', t:'Check-in', d:'Weigh in on 5 mornings', target:5, prog:cnt(d => d.kg)};
+  H.steps = {id:'steps', t:'Step it up', d:`Hit ${S.set.steps.toLocaleString()} steps on 4 days`, target:4, prog:cnt(d => num(d.steps) >= S.set.steps)};
+  H.posture7 = {id:'posture7', t:'Perfect posture', d:'Do the posture routine every day this week', target:7, prog:cnt(d => d.posture)};
+  H.protein7 = {id:'protein7', t:'Protein perfect', d:`Hit ${S.set.protein} g of protein every day this week`, target:7, prog:cnt(d => d.protein)};
+  // rotate through every challenge type before repeating
+  const n = Math.max(0, weekNo(ws)), ORD = shuffle(['allfour','beat','neg','vol','run','cardio','sets60','early','twist','clean','plankpr','pushups','walkkm','yes5','wallsit','core'], rng(hash('order-v2')));
+  const picks = []; for (let i = n * 2, k = 0; picks.length < 2 && k < ORD.length * 2; i++, k++) { const id = ORD[i % ORD.length]; if (T[id] && !picks.includes(T[id])) picks.push(T[id]); }
+  const HO = ['posture','protein','weigh','steps','posture7','protein7'];
+  return [picks[0], H[HO[n % HO.length]], picks[1]].filter(Boolean).map(c => ({...c, prog:Math.min(c.prog, c.target), done:c.prog >= c.target}));
 }
+
+// ---------------- monthly bosses & seasonal events ----------------
+const BOSSES = {
+  '2026-12':{t:'December hero', d:'Work out on 18 different days in December', target:18, f:(ss) => new Set(ss.map(x => x.date)).size},
+  '2027-01':{t:'Push-up pro', d:'Do 600 push-ups in January', target:600, f:(ss) => ss.reduce((a, x) => a + (x.items || []).filter(i => i.k === 'pushup').reduce((b, i) => b + doneSets(i).reduce((c, y) => c + num(y.r), 0), 0), 0)},
+  '2027-02':{t:'Comeback kid', d:'Complete 14 gym workouts in February', target:14, f:(ss) => ss.filter(x => GYM.has(x.plan)).length},
+  '2027-03':{t:'March of bests', d:'Set 6 personal bests in March', target:6, f:(ss, from, to, ctx) => (ctx.prDates || []).filter(d => d >= from && d <= to).length},
+  '2027-04':{t:'Engine April', d:'Do 450 minutes of cardio in April', target:450, f:(ss) => Math.round(ss.reduce((a, x) => a + (x.items || []).reduce((b, i) => EX[i.k]?.t === 'c' ? b + num(i.min) : b, 0), 0)), unit:'min'},
+  '2027-05':{t:'Perfect May', d:'Have 4 weeks in May where you finish every planned session', target:4, f:(ss, from, to) => { let n = 0; for (let w = weekStart(parse(from)); iso(w) <= to; w = addDays(w, 7)) { const ws = iso(w), we = iso(addDays(w, 7)); if (ws < from) continue; if (S.sessions.filter(x => x.date >= ws && x.date < we && !RESTISH.has(x.plan)).length >= weekTarget(ws)) n++; } return n; }},
+};
+function bossFor(mk, ctx) {
+  const B = BOSSES[mk]; if (!B) return null;
+  const from = mk + '-01', to = iso(new Date(+mk.slice(0, 4), +mk.slice(5, 7), 0));
+  const ss = S.sessions.filter(x => x.date >= from && x.date <= to), v = B.f(ss, from, to, ctx || {});
+  return {...B, id:mk, from, to, prog:Math.min(v, B.target), done:v >= B.target, left:Math.max(0, Math.round((parse(to) - parse(today())) / 864e5) + 1)};
+}
+const EVENTS = [
+  {id:'festive', from:'2026-12-20', to:'2027-01-03', t:'Festive bonus', d:'Daily quests give double XP, and Pip has a festive hat.', mult:{quest:2}},
+  {id:'comeback', from:'2027-02-01', to:'2027-02-07', t:'Back to the gym week', d:'Finishing a workout gives double XP.', mult:{workout:2}},
+  {id:'spring', from:'2027-03-20', to:'2027-03-26', t:'Spring twist week', d:'Weekly twists give triple XP.', mult:{twist:3}},
+  {id:'summer', from:'2027-05-24', to:'2027-05-31', t:'Summer countdown', d:'Posture, protein and step goals give double XP.', mult:{habit:2}},
+];
+const evOn = ds => EVENTS.find(e => ds >= e.from && ds <= e.to);
+const evMult = (ds, k) => (evOn(ds)?.mult || {})[k] || 1;
 
 const ICONP = {
   dumbbell:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12', star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
@@ -647,6 +801,11 @@ const BADGES = [
   ['twist5','Twister','Complete 5 weekly twists','spark',g => g.twists >= 5],
   ['chal10','Challenger','Complete 10 challenges','star',g => g.chalDone >= 10],
   ['lvl10','Level 10','Reach level 10','crown',g => g.L >= 10],
+  ['home10','Home hero','10 home sessions','dumbbell',g => g.home >= 10],
+  ['yes7','Seven straight','Work out 7 days in a row','flame',g => g.dayStreakBest >= 7],
+  ['festive','Festive spirit','7 daily quests in the festive event','spark',g => g.festiveQuests >= 7],
+  ['lvl20','Level 20','Reach level 20','crown',g => g.L >= 20],
+  ...Object.entries(BOSSES).map(([mk, B]) => ['boss-' + mk, B.t, new Date(+mk.slice(0,4), +mk.slice(5,7) - 1, 1).toLocaleDateString(undefined, {month:'long', year:'numeric'}) + ' boss', 'crown', g => g.bossDone.includes(mk)]),
 ];
 const medal = k => `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="var(--acc)"/><circle cx="30" cy="30" r="22.5" fill="none" stroke="var(--onacc)" stroke-opacity=".35" stroke-width="2"/><g transform="translate(18 18)" fill="none" stroke="var(--onacc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONP[k]}"/></g></svg>`;
 
@@ -655,20 +814,24 @@ function game() {
   if (G && Gver === S.ver) return G;
   const ss = [...S.sessions].sort((a, b) => a.date.localeCompare(b.date) || (a.ts||0) - (b.ts||0));
   let xp = 0, prs = 0, twists = 0, early = 0, negTotal = 0, run10 = false; const bestV = {}, sx = {}, wk = {};
-  for (const x of ss) { let gain = XPR.workout; const p = [];
+  const prDates = [], dates = new Set(); let home = 0;
+  for (const x of ss) { let gain = XPR.workout * evMult(x.date, 'workout'); const p = []; dates.add(x.date); if (x.plan && x.plan[0] === 'H' && !RESTISH.has(x.plan)) home++;
     for (const it of (x.items || [])) { const e = EX[it.k]; if (!e) continue;
       if (e.t === 'c') { gain += Math.min(60, Math.round(num(it.min))); if (it.k === 'run' && num(it.km) >= 10) run10 = true; continue; }
       gain += doneSets(it).length * XPR.set;
       if (it.k === 'negpull') negTotal += doneSets(it).reduce((a, y) => a + num(y.r), 0);
-      const v = topVal(it); if (bestV[it.k] > 0 && v > bestV[it.k]) { gain += XPR.pr; prs++; p.push(e.n); } if (v > (bestV[it.k]||0)) bestV[it.k] = v; }
-    if (x.twist) { gain += XPR.twist; twists++; }
+      const v = topVal(it); if (bestV[it.k] > 0 && v > bestV[it.k]) { gain += XPR.pr; prs++; p.push(e.n); prDates.push(x.date); } if (v > (bestV[it.k]||0)) bestV[it.k] = v; }
+    if (x.twist) { gain += XPR.twist * evMult(x.date, 'twist'); twists++; }
     if (x.ts && new Date(x.ts).getHours() < 8 && iso(new Date(x.ts)) === x.date) early++;
-    if (x.plan !== 'REST') { const w = wkOf(x.date); wk[w] = (wk[w]||0) + 1; }
+    if (!RESTISH.has(x.plan)) { const w = wkOf(x.date); wk[w] = (wk[w]||0) + 1; }
     xp += gain; sx[x.id] = {xp:gain, prs:p}; }
   const dk = Object.keys(S.days).sort();
-  for (const k of dk) { const d = S.days[k];
-    if (d.kg) xp += XPR.kg; if (d.posture) xp += XPR.habit; if (d.protein) xp += XPR.habit; if (num(d.steps) >= S.set.steps) xp += XPR.habit;
-    if (questFor(k).f(d)) xp += XPR.quest; }
+  let festiveQuests = 0;
+  for (const k of dk) { const d = S.days[k], hm = evMult(k, 'habit');
+    if (d.kg) xp += XPR.kg; if (d.posture) xp += XPR.habit * hm; if (d.protein) xp += XPR.habit * hm; if (num(d.steps) >= S.set.steps) xp += XPR.habit * hm;
+    if (questFor(k).f(d)) { xp += XPR.quest * evMult(k, 'quest'); if (evOn(k)?.id === 'festive') festiveQuests++; } }
+  let dayStreakBest = 0; { let cur = 0, prev = null; for (const d of [...dates].sort()) { cur = prev && iso(addDays(parse(prev), 1)) === d ? cur + 1 : 1; prev = d; dayStreakBest = Math.max(dayStreakBest, cur); } }
+  const bossDone = []; for (const mk of Object.keys(BOSSES)) if (mk <= today().slice(0, 7)) { const b = bossFor(mk, {prDates}); if (b.done) { bossDone.push(mk); xp += XPR.boss; } }
   const runBest = f => { let b = 0, cur = 0, prev = null; for (const k of dk) if (f(S.days[k])) { cur = prev && iso(addDays(parse(prev), 1)) === k ? cur + 1 : 1; prev = k; b = Math.max(b, cur); } return b; };
   let chalDone = 0, streak = 0, bestStreak = 0;
   const first = [ss[0]?.date, dk[0]].filter(Boolean).sort()[0], cw = iso(weekStart(new Date()));
@@ -676,14 +839,14 @@ function game() {
     for (const c of chalFor(ws)) if (c.done) { chalDone++; xp += XPR.chal; }
     if ((wk[ws]||0) >= 3) { streak++; bestStreak = Math.max(bestStreak, streak); } else if (ws !== cw) streak = 0; }
   const kgDays = dk.filter(k => S.days[k].kg), lastAvg = kgDays.length ? avg7(kgDays[kgDays.length-1]) : null;
-  const g = {xp, ...levelOf(xp), prs, twists, early, negTotal, run10, sx, chalDone, streak, bestStreak,
-    workouts:ss.filter(x => x.plan !== 'REST').length, maxWeek:Math.max(0, ...Object.values(wk)),
+  const g = {xp, ...levelOf(xp), prs, twists, early, negTotal, run10, sx, chalDone, streak, bestStreak, prDates, home, dayStreakBest, festiveQuests, bossDone,
+    workouts:ss.filter(x => !RESTISH.has(x.plan)).length, maxWeek:Math.max(0, ...Object.values(wk)),
     lost:lastAvg ? S.set.start - lastAvg : 0, goalHit:lastAvg != null && lastAvg <= S.set.goal,
     postureBest:runBest(d => d.posture), proteinBest:runBest(d => d.protein), stepsBest:runBest(d => num(d.steps) >= S.set.steps)};
   g.badges = BADGES.filter(b => b[4](g)).map(b => b[0]);
   G = g; Gver = S.ver; return g;
 }
-const gsnap = () => { const g = game(), t = today(); return {L:g.L, xp:g.xp, badges:new Set(g.badges), chal:chalFor(wkOf(t)).filter(c => c.done).map(c => c.id), quest:questFor(t).f(S.days[t] || {})}; };
+const gsnap = () => { const g = game(), t = today(); return {L:g.L, xp:g.xp, badges:new Set(g.badges), chal:chalFor(wkOf(t)).filter(c => c.done).map(c => c.id), quest:questFor(t).f(S.days[t] || {}), boss:g.bossDone.length}; };
 function checkProgress(quiet) {
   const now = gsnap(), b = S.base; S.base = now;
   const out = {lvl:0, badges:[], chal:[], xp:0, quest:false};
@@ -696,29 +859,64 @@ function checkProgress(quiet) {
   if (out.quest) toast(`Daily quest complete <b>+${out.xp} XP</b>`);
   out.chal.forEach(id => toast(`Challenge complete: ${esc(ch.find(c => c.id === id)?.t || '')} <b>+100 XP</b>`));
   out.badges.forEach(id => toast(`Badge unlocked: <b>${esc(BADGES.find(x => x[0] === id)[1])}</b>`));
+  if (now.boss > b.boss) toast(`Monthly boss defeated! <b>+${XPR.boss} XP</b>`);
   if (out.lvl) levelUp(out.lvl); else if (out.chal.length || out.badges.length || out.quest) confetti(out.quest && !out.chal.length && !out.badges.length ? 50 : 110);
   return out;
 }
 
 // ---------------- mascot "Pip" ----------------
 const SAY = {
-  idle:['Ready when you are!','Small steps, big gains.','Shall we get strong today?','Chin tucked, shoulders back!','Packed your water bottle?','Every set counts. Let\'s go!','Future you says thanks.'],
-  rest:['Rest day! Muscles grow while you recover.','Easy walk and posture routine today.','Recovery is training too.','Stretch, hydrate, sleep early.'],
-  done:['Workout done. Proud of you!','Another one in the bank!','Look at you go!','That\'s how it\'s done!','Strong work today!'],
-  sat:['Run day! Keep it at chatting pace.','Easy miles today. Enjoy it!','Lace up, let\'s roll!'],
+  idle:['Ready when you are!','Small steps, big gains.','Shall we get strong today?','Chin tucked, shoulders back!','Packed your water bottle?','Every set counts. Let\'s go!','Future you says thanks.','Consistency beats intensity.','One good session at a time.','Let\'s make today count!','Strong is a habit. Let\'s build it.','You showed up. That\'s the hard part.','Warm up first, then we fly.','Remember: 1–2 reps in the tank.','I believe in you!'],
+  rest:['Rest day! Muscles grow while you recover.','Easy walk and posture routine today.','Recovery is training too.','Stretch, hydrate, sleep early.','A few push-ups and a good night\'s sleep. Perfect.','Rest is where the magic happens.','Take it easy. Tomorrow we lift.','Chin tucks while the kettle boils?','Gentle day. You earned it.','Recharge mode: on.'],
+  done:['Workout done. Proud of you!','Another one in the bank!','Look at you go!','That\'s how it\'s done!','Strong work today!','Nailed it!','One step closer to the goal!','That was a good one!','Done and dusted!','You\'re on fire!','Every session adds up. Great job!','High five! Well, high nub.'],
+  sat:['Run day! Keep it at chatting pace.','Easy miles today. Enjoy it!','Lace up, let\'s roll!','Just you and the road today.','Nice and steady wins the race.','Run day = my favourite day.'],
+  home:['Holiday mode: 30 minutes is all we need.','No gym? No problem. The floor\'s right there.','Living room gym is open!','Short and sweet today. Let\'s go!','Bodyweight is still weight!','Keep the habit warm for February.','Tiny session beats no session.','Fresh air and a few sets. Perfect day.','Stretch those travel legs!','Keep the streak alive from anywhere.','Your future self will love this.','A little sweat, then enjoy your day.'],
+  homerest:['Recovery day. Chin tucks and a stretch.','Easy day. Enjoy your holiday!','Gentle stretch, then relax.','Rest up, champ.','Light day. Just a few minutes.','Recharge for tomorrow.'],
+  no:['No worries. Rest up and we go again tomorrow.','Listening to your body is smart.','Rest day logged. See you tomorrow!','Totally fine. Tomorrow\'s a new set.','Got it. I\'ll have something ready tomorrow.','Recovery counts too!','Take care of yourself today.','We\'ll go again tomorrow, champ.'],
+  festive:['Festive gains season!','Ho ho ho-ld that plank!','Mince pies are fuel. Probably.','Jingle all the way to the next set!','Santa does squats. True story.'],
 };
 const sayFor = (k, seed) => { const a = SAY[k]; return a[hash(seed + k) % a.length]; };
+function pipLine(t, mood) {
+  const g = game(), wi = weekInfo(), dyn = [];
+  if (mood === 'idle' || mood === 'home') {
+    if (wi.done > 0 && wi.done < wi.target) dyn.push(`${wi.done} down, ${wi.target - wi.done} to go this week!`);
+    if (g.need - g.into <= 120) dyn.push(`Only ${g.need - g.into} XP to level ${g.L + 1}!`);
+    if (g.streak >= 2) dyn.push(`${g.streak}-week streak. Keep the fire going!`);
+    const c = chalFor(wkOf(t)).find(c => !c.done && c.target > 1 && c.prog / c.target >= .6); if (c) dyn.push(`"${c.t}" is nearly done: ${c.prog} of ${c.target}!`);
+    if (g.lost >= 1) dyn.push(`Down ${r1(g.lost)} kg so far. It's working!`);
+    if (evOn(t)?.id === 'festive') dyn.push(...SAY.festive);
+  }
+  return dyn.length && hash(t + 'dyn') % 2 ? dyn[hash(t + mood) % dyn.length] : sayFor(mood, t);
+}
+const OUTFITS = [
+  {id:'cap', n:'Cap', slot:'hat', lvl:3}, {id:'glasses', n:'Sunglasses', slot:'glasses', lvl:5}, {id:'medal', n:'Medal', slot:'medal', lvl:8},
+  {id:'cape', n:'Hero cape', slot:'cape', lvl:12}, {id:'crown', n:'Crown', slot:'hat', lvl:16}, {id:'gold', n:'Gold headband', slot:'band', lvl:20},
+  {id:'santa', n:'Festive hat', slot:'hat', ev:'festive'},
+];
+let OUTFIT = null; try { OUTFIT = JSON.parse(localStorage.getItem('liftlog-outfit') || 'null'); } catch(e) {}
+const outfitOpen = o => o.ev ? (evOn(today())?.id === o.ev || game().badges.includes(o.ev)) : game().L >= o.lvl;
+function wearing() {
+  const w = OUTFIT || (evOn(today())?.id === 'festive' ? {santa:true} : {});
+  return Object.fromEntries(OUTFITS.filter(o => w[o.id] && outfitOpen(o)).map(o => [o.id, true]));
+}
 function pip(state) {
   const arm = (d, cls) => `<path${cls ? ` class="${cls}"` : ''} d="${d}" stroke="#F07A32" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  const W = wearing();
   return `<svg class="pip s-${state}" viewBox="0 0 100 106" aria-hidden="true"><defs><radialGradient id="pipg" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#FFD3AE"/><stop offset=".6" stop-color="#FFA060"/><stop offset="1" stop-color="#EE7530"/></radialGradient></defs>
 <ellipse cx="50" cy="101" rx="27" ry="4" fill="#0004"/>
 <g class="bd">
+${W.cape ? '<path d="M24 52Q8 92 22 100L78 100Q92 92 76 52Q50 64 24 52z" fill="#C1121F"/>' : ''}
 <g class="a a-lift"><g class="press">${arm('M21 70 L19 24')}${arm('M79 70 L81 24')}<rect x="8" y="19" width="84" height="5" rx="2.5" fill="#6B7280"/><rect x="3" y="10" width="9" height="23" rx="3" fill="var(--acc)"/><rect x="88" y="10" width="9" height="23" rx="3" fill="var(--acc)"/></g></g>
 <g class="a a-cheer">${arm('M22 66 L9 42')}${arm('M78 66 L91 42')}<g fill="var(--gold)"><path class="spark" d="M8 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="spark" style="animation-delay:.4s" d="M93 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="spark" style="animation-delay:.7s" d="M50 4l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g></g>
 <path d="M50 30C73 30 85 48 85 67 85 87 71 98 50 98 29 98 15 87 15 67 15 48 27 30 50 30z" fill="url(#pipg)"/>
 <ellipse cx="50" cy="80" rx="21" ry="13" fill="#fff" opacity=".25"/>
-<path d="M17 55Q50 38 83 55L84 62Q50 45 16 62z" fill="var(--acc)"/><path d="M83 57l13-6-3 9 6 6-15-3z" fill="var(--acc)"/>
+${W.medal ? '<path d="M43 84L47 92M57 84L53 92" stroke="#3E8ED0" stroke-width="3"/><circle cx="50" cy="91" r="5.5" fill="var(--gold)" stroke="#B8860B" stroke-width="1"/>' : ''}
+<path d="M17 55Q50 38 83 55L84 62Q50 45 16 62z" fill="${W.gold ? 'var(--gold)' : 'var(--acc)'}"/><path d="M83 57l13-6-3 9 6 6-15-3z" fill="${W.gold ? 'var(--gold)' : 'var(--acc)'}"/>
+${W.cap ? '<path d="M27 45Q30 22 50 22Q70 22 73 45Q50 36 27 45z" fill="var(--acc)"/><path d="M27 45Q50 36 73 45L70 48Q50 40 30 48z" fill="#0003"/><path d="M70 42Q86 40 92 46L72 47z" fill="var(--acc)"/>' : ''}
+${W.crown ? '<path d="M32 40L36 22L44 32L50 18L56 32L64 22L68 40Q50 34 32 40z" fill="var(--gold)" stroke="#B8860B" stroke-width="1"/><circle cx="50" cy="31" r="2.2" fill="#E0457B"/>' : ''}
+${W.santa ? '<path d="M27 44Q34 14 62 18Q80 22 84 40L76 42Q70 30 60 30Q44 30 40 44z" fill="#D7263D"/><path d="M25 46Q50 34 75 46L74 40Q50 28 26 40z" fill="#fff"/><circle cx="84" cy="42" r="5" fill="#fff"/>' : ''}
 <g class="eo"><ellipse cx="39" cy="68" rx="4.6" ry="5.8" fill="#2A1A14"/><ellipse cx="61" cy="68" rx="4.6" ry="5.8" fill="#2A1A14"/><circle cx="40.7" cy="65.8" r="1.7" fill="#fff"/><circle cx="62.7" cy="65.8" r="1.7" fill="#fff"/></g>
+${W.glasses ? '<g class="gl"><rect x="31" y="62" width="16" height="11" rx="5" fill="#15181D"/><rect x="53" y="62" width="16" height="11" rx="5" fill="#15181D"/><path d="M47 66h6" stroke="#15181D" stroke-width="2"/><path d="M34 65l4-2" stroke="#fff6" stroke-width="1.5"/></g>' : ''}
 <path class="a a-sleep" d="M34 69q5 4 10 0M56 69q5 4 10 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 <path class="a a-cheer" d="M34 70q5-6 10 0M56 70q5-6 10 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 <ellipse cx="29.5" cy="77" rx="4.6" ry="2.8" fill="#FF6F7D" opacity=".55"/><ellipse cx="70.5" cy="77" rx="4.6" ry="2.8" fill="#FF6F7D" opacity=".55"/>
@@ -801,40 +999,65 @@ function vQuests() {
     <small class="mut">${g.into} / ${g.need} XP · ${g.need - g.into} to level ${g.L + 1}</small></div></div>
     <div class="stats" style="margin-top:14px"><div class="stat"><div class="num">${g.xp.toLocaleString()}</div><small>total XP</small></div>
     <div class="stat"><div class="num">${g.streak}</div><small>week streak</small></div><div class="stat"><div class="num">${g.prs}</div><small>personal bests</small></div></div></div>`;
+  h += eventCard(t);
+  const mk = t.slice(0, 7), bo = bossFor(mk, {prDates:g.prDates});
+  if (bo) h += `<div class="card" style="border:1.5px solid var(--gold)"><div class="row sp" style="flex-wrap:nowrap"><div><small class="mut">Monthly boss · ${bo.left} day${bo.left === 1 ? '' : 's'} left</small><h2>${esc(bo.t)}</h2></div>${bo.done ? '<span class="chk" aria-label="Done">✓</span>' : `<span class="pill">+${XPR.boss} XP</span>`}</div>
+    <div class="mut" style="font-size:14.5px;margin-top:4px">${esc(bo.d)}. Beat it for an exclusive badge.</div>
+    <div class="row" style="flex-wrap:nowrap;margin-top:10px"><div class="bar"><i style="width:${Math.round(100 * bo.prog / bo.target)}%"></i></div><small class="mut" style="white-space:nowrap">${bo.prog.toLocaleString()} / ${bo.target.toLocaleString()}${bo.unit ? ' ' + bo.unit : ''}</small></div></div>`;
   h += `<div class="card"><div class="row sp"><h2>This week's challenges</h2><small class="mut">New ones in ${left} day${left > 1 ? 's' : ''}</small></div><div style="margin-top:4px">${ch.map(chRow).join('')}</div></div>`;
   h += questCard(t);
   h += `<div class="card"><div class="row sp"><h2>Badges</h2><small class="mut">${g.badges.length} of ${BADGES.length}</small></div>
     <div class="badges">${BADGES.map(b => `<div class="bdg ${g.badges.includes(b[0]) ? '' : 'off'}">${medal(b[3])}${esc(b[1])}<small>${esc(b[2])}</small></div>`).join('')}</div></div>`;
+  const W = wearing();
+  h += `<div class="card"><div class="row sp"><h2>Pip's wardrobe</h2><div style="width:64px">${pip('idle')}</div></div><p class="mut" style="margin:4px 0 0;font-size:14px">New items unlock as you level up.</p>
+    <div class="ward">${OUTFITS.map(o => { const ok = outfitOpen(o); return `<button class="${W[o.id] ? 'on' : ''}" data-act="wear" data-v="${o.id}" ${ok ? '' : 'disabled'}>${esc(o.n)}<small>${ok ? (W[o.id] ? 'Wearing' : 'Tap to wear') : o.ev ? 'Festive event' : 'Level ' + o.lvl}</small></button>`; }).join('')}</div></div>`;
   h += `<div class="card"><h2>How to earn XP</h2><ul class="list" style="margin-top:8px">
-    ${[['Each set you tick', XPR.set], ['Finishing a workout', XPR.workout], ['Cardio, per minute', 1], ['A new personal best', XPR.pr], ['Weekly twist', XPR.twist], ['Weigh-in', XPR.kg], ['Posture, protein or step goal', XPR.habit], ['Daily quest', XPR.quest], ['Weekly challenge', XPR.chal]]
+    ${[['Each set you tick', XPR.set], ['Finishing a workout', XPR.workout], ['Cardio, per minute', 1], ['A new personal best', XPR.pr], ['Weekly twist', XPR.twist], ['Weigh-in', XPR.kg], ['Posture, protein or step goal', XPR.habit], ['Daily quest', XPR.quest], ['Weekly challenge', XPR.chal], ['Monthly boss', XPR.boss]]
       .map(([a, b]) => `<li><span>${a}</span><b>+${b} XP</b></li>`).join('')}</ul>
     <p class="mut" style="font-size:14px;margin:8px 0 0">Your week streak grows for every week with 3 or more workouts. Challenges change every Monday, based on what you did the week before.</p></div>`;
   return h;
 }
 
+function readyCard(t, pk) {
+  const p = PLAN[pk], day = S.days[t] || {}, bw = bwOn(t), mins = p.ex.reduce((a, k) => a + EX[k].min, 0), est = p.ex.reduce((a, k) => a + plannedKcal(k, bw), 0);
+  const done = S.sessions.filter(x => x.date === t), restish = RESTISH.has(pk);
+  const others = (isHome(t) ? HOME_PLANS : GYM_PLANS).filter(k => k !== pk);
+  const otherChips = `<details style="margin-top:12px"><summary class="mut" style="cursor:pointer;font-size:14px;min-height:32px">Do a different set instead</summary><div class="chips" style="margin-top:8px">${others.map(k => `<button class="chip" data-act="openset" data-v="${k}">${esc(PLAN[k].d)}</button>`).join('')}</div></details>`;
+  const head = `<button class="readyb" data-act="openset" data-v="${pk}"><span class="rdi">${icon(restish ? 'leaf' : p.ex.some(k => EX[k].walk) ? 'shoe' : 'dumbbell')}</span>
+    <span><small class="mut">${done.length ? 'Done for today' : restish ? 'Your recovery set for today is ready' : 'Your workout set for today is ready'}</small><b>${esc(dayName(t))} · ${esc(p.d)}</b>
+    <small class="mut">${p.ex.length} exercise${p.ex.length > 1 ? 's' : ''} · ~${mins} min · ~${est} kcal</small></span><span class="chev">›</span></button>`;
+  if (done.length) return `<div class="card">${head}<p class="ok" style="margin:12px 0 0;font-weight:600">Done today: ${done.map(x => esc(PLAN[x.plan]?.d || 'Workout')).join(', ')}</p>${otherChips}</div>`;
+  if (day.ans === 'no') return `<div class="card">${head}<p style="margin:12px 0 10px"><b>Not today</b>${day.why ? ' · ' + esc(day.why) : ''}. That's fine. Changed your mind?</p>
+    <button class="btn ghost wide" data-act="ansyes" data-v="${pk}">Yes, I'll do it after all</button></div>`;
+  return `<div class="card ready">${head}
+    <p style="margin:14px 0 10px;font-weight:700;font-size:17px">Can you do these today?</p>
+    <div class="yn"><button class="btn" data-act="ansyes" data-v="${pk}">Yes, let's go</button><button class="btn ghost" data-act="ansno">Not today</button></div>
+    ${S.askWhy ? whyChips() : ''}${otherChips}</div>`;
+}
+const WHY = ['Busy','Tired','Sore','Unwell','Travelling','Just resting'];
+const whyChips = () => `<div class="why"><span class="mut" style="width:100%;font-size:14px">What's up? (optional)</span>${WHY.map(w => `<button class="chip" data-act="why" data-v="${w}">${w}</button>`).join('')}<button class="chip" data-act="why" data-v="">Skip</button></div>`;
+function eventCard(t) {
+  const ev = evOn(t); if (!ev) return '';
+  return `<div class="card evb">${icon('spark')}<div><b>${esc(ev.t)}</b><div class="mut" style="font-size:14px">${esc(ev.d)} Until ${esc(fmtD(ev.to))}.</div></div></div>`;
+}
 function vToday() {
   if (S.draft) return vWorkout();
-  const t = today(), dk = DOW[new Date().getDay()], p = PLAN[dk], day = S.days[t] || {}, wi = weekInfo(), bw = bwOn(t), g = game();
-  const est = p.ex.reduce((a,k)=>a+plannedKcal(k,bw),0), mins = p.ex.reduce((a,k)=>a+EX[k].min,0);
+  if (S.preview) return vPreview();
+  const t = today(), pk = planFor(t), day = S.days[t] || {}, wi = weekInfo(), g = game();
   const doneToday = S.sessions.filter(x => x.date === t);
-  const mood = doneToday.length ? 'cheer' : dk === 'REST' ? 'sleep' : 'idle';
-  const msg = sayFor(doneToday.length ? 'done' : dk === 'REST' ? 'rest' : dk === 'SAT' ? 'sat' : 'idle', t);
+  const mood = doneToday.length ? 'cheer' : RESTISH.has(pk) || day.ans === 'no' ? 'sleep' : 'idle';
+  const msg = doneToday.length ? sayFor('done', t) : day.ans === 'no' ? sayFor('no', t) : pk === 'HREST' ? sayFor('homerest', t) : RESTISH.has(pk) ? sayFor('rest', t) : pk === 'SAT' ? sayFor('sat', t) : pipLine(t, isHome(t) ? 'home' : 'idle');
   let h = '';
   if (S.skinOpen) h += vSkins();
   h += `<div class="card"><div class="hero"><div>${pip(mood)}</div><div><div class="say">${esc(msg)}</div>
     <div class="lvl"><span class="pill">Level ${g.L}</span><span style="font-size:15px">${esc(g.title)}</span>${g.streak ? `<span class="pill">${icon('flame', 1)} ${g.streak}-week streak</span>` : ''}</div>
     <div class="row" style="margin-top:8px;flex-wrap:nowrap"><div class="bar"><i style="width:${Math.round(100 * g.into / g.need)}%"></i></div><small class="mut" style="white-space:nowrap">${g.into}/${g.need} XP</small></div></div></div></div>`;
-  h += `<div class="card"><small class="mut">Today</small><h2 style="font-size:28px">${esc(p.n)} · ${esc(p.d)}</h2>
-    <p class="mut" style="margin:6px 0 8px">${p.ex.length} exercise${p.ex.length>1?'s':''} · ~${mins} min · ~${est} kcal</p>
-    <p style="margin:0 0 12px;font-size:14.5px"><b style="color:var(--acc)">This week's twist:</b> ${esc(twistFor(dk, wkOf(t)))}</p>
-    ${doneToday.length ? `<p class="ok" style="margin:0 0 10px;font-weight:600">Done today: ${doneToday.map(x=>esc(PLAN[x.plan]?.d||'Workout')).join(', ')}</p>` : ''}
-    <button class="btn wide" data-act="start" data-v="${dk}">Start ${esc(p.d.toLowerCase())}</button>
-    <p class="mut" style="margin:14px 0 6px;font-size:14px">Or log a different session:</p>
-    <div class="chips">${Object.keys(PLAN).filter(k=>k!==dk).map(k=>`<button class="chip" data-act="start" data-v="${k}">${esc(PLAN[k].n.slice(0,3))} · ${esc(PLAN[k].d)}</button>`).join('')}</div></div>`;
+  h += readyCard(t, pk);
+  h += eventCard(t);
   h += questCard(t);
   h += `<div class="card"><div class="row sp"><h2>Challenges</h2><button class="btn ghost small" data-tab="quests">See all</button></div><div style="margin-top:4px">${chalFor(wkOf(t)).map(chRow).join('')}</div></div>`;
   h += `<div class="card"><h2>This week</h2><div class="stats" style="margin-top:10px">
-    <div class="stat"><div class="num">${wi.done}<span class="mut" style="font-size:18px">/4</span></div><small>workouts</small></div>
+    <div class="stat"><div class="num">${wi.done}<span class="mut" style="font-size:18px">/${wi.target}</span></div><small>sessions</small></div>
     <div class="stat"><div class="num">${wi.kcal}</div><small>kcal from workouts</small></div>
     <div class="stat"><div class="num">${wi.posture}<span class="mut" style="font-size:18px">/7</span></div><small>posture days</small></div></div></div>`;
   h += `<div class="card"><div class="row sp"><h2>Weigh-in</h2><small class="mut">${avg7(t) ? '7-day avg '+avg7(t)+' kg' : '+10 XP · morning, after the toilet'}</small></div>
@@ -847,7 +1070,21 @@ function vToday() {
   </div></div>`;
   return h;
 }
-
+function vPreview() {
+  const t = today(), pk = S.preview, p = PLAN[pk], bw = bwOn(t), mins = p.ex.reduce((a, k) => a + EX[k].min, 0);
+  let h = `<div class="card"><button class="btn ghost small" data-act="closeprev">‹ Back</button>
+    <div class="hero" style="margin-top:12px;grid-template-columns:84px minmax(0,1fr)"><div>${pip(RESTISH.has(pk) ? 'rest' : 'idle')}</div><div>
+    <small class="mut">${pk === planFor(t) ? "Today's set" : 'Different set'}</small><h2 style="font-size:26px">${esc(p.d)}</h2>
+    <small class="mut">${p.ex.length} exercises · ~${mins} min · ~${p.ex.reduce((a, k) => a + plannedKcal(k, bw), 0)} kcal</small></div></div>
+    <p style="margin:12px 0 0;font-size:14.5px"><b style="color:var(--acc)">This week's twist:</b> ${esc(twistFor(pk, wkOf(t)))}</p>
+    <p style="margin:14px 0 10px;font-weight:700;font-size:17px">Can you do these today?</p>
+    <div class="yn"><button class="btn" data-act="ansyes" data-v="${pk}">Yes, let's go</button><button class="btn ghost" data-act="ansno">Not today</button></div>
+    ${S.askWhy ? whyChips() : ''}</div><div class="pvlist">`;
+  p.ex.forEach((k, i) => { const e = EX[k], open = S.pvOpen === i;
+    h += `<div class="exc ${open ? 'open' : ''}"><button class="exrow" data-act="pvtoggle" data-i="${i}"><span class="exn">${i + 1}</span><span class="exm"><b>${esc(e.n)}</b><small>${e.t === 'c' ? esc(e.r) : `${e.s} × ${esc(e.r)}`} · ~${e.min} min</small></span><span class="chev">›</span></button>
+      ${open ? `<div class="exb"><div class="tip">${esc(CUE[k] || '')}</div><div class="last">${esc(lastText(k))}</div></div>` : ''}</div>`; });
+  return h + '</div>';
+}
 function setRow(e, i, j, s) {
   const lab = e.t==='w' ? (e.u||'kg') : '+kg';
   const jc = S.just === i+'-'+j ? ' just' : '';
@@ -867,25 +1104,46 @@ function lastText(k) {
   const b = best(k);
   return `Last: ${txt}${b && e.t==='w' ? ` · Best ${b} kg` : ''}`;
 }
+function itemState(it) {
+  const e = EX[it.k]; if (it.skip) return 'skip';
+  if (e.t === 'c') return it.d ? 'done' : 'todo';
+  const n = it.sets.filter(x => x.d).length; return n === it.sets.length ? 'done' : n ? 'part' : 'todo';
+}
+const firstOpen = () => S.draft.items.findIndex(it => !['done', 'skip'].includes(itemState(it)));
+function exSummary(it) {
+  const e = EX[it.k], st = itemState(it);
+  if (st === 'skip') return 'Skipped';
+  if (e.t === 'c') return it.d ? `Done · ${num(it.min) || e.min} min${num(it.km) ? ' · ' + num(it.km) + ' km' : ''}` : e.r;
+  const n = it.sets.filter(x => x.d).length; return n ? `${n} of ${it.sets.length} sets done` : `${it.sets.length} × ${e.r}`;
+}
 function vWorkout() {
   const D = S.draft, p = PLAN[D.plan], bw = bwOn(D.date);
   const kcal = D.items.reduce((a,it)=>a+itemKcal(it,bw),0);
   const mins = Math.max(1, Math.round((Date.now()-D.start)/60000));
-  let h = `<div class="card"><div class="row sp"><div><small class="mut">In progress</small><h2 style="font-size:26px">${esc(p.d)}</h2></div>
+  const resolved = D.items.filter(it => ['done','skip'].includes(itemState(it))).length;
+  let h = `<div class="card"><div class="row sp"><div><small class="mut">In progress · ${resolved} of ${D.items.length} done</small><h2 style="font-size:26px">${esc(p.d)}</h2></div>
     <div style="text-align:right"><div class="num" style="font-size:28px;color:var(--acc)" id="livek">${kcal}</div><small class="mut">kcal so far</small></div></div>
+    <p class="mut" style="margin:8px 0 0;font-size:14px">Tap an exercise to fill in your sets. Say no to any you can't do today.</p>
     <div class="row" style="margin-top:10px;flex-wrap:nowrap"><label style="flex:1"><small class="mut">Date</small><input class="f" type="date" id="ddate" value="${esc(D.date)}" max="${today()}"></label></div></div>`;
-  h += `<div class="exc twist ${D.twist ? 'done' : ''}"><div class="exh"><div><b>Weekly twist</b><small>${esc(twistFor(D.plan, wkOf(D.date)))}</small></div><span class="kc">+30 XP</span></div>
+  h += `<div class="exc twist ${D.twist ? 'done' : ''}"><div class="exh"><div><b>Weekly twist</b><small>${esc(twistFor(D.plan, wkOf(D.date)))}</small></div><span class="kc">+${XPR.twist * evMult(D.date, 'twist')} XP</span></div>
     <div class="set ${D.twist ? 'done' : ''}" style="grid-template-columns:minmax(0,1fr) 52px"><span style="text-align:left;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;color:var(--mut)">${D.twist ? 'Twist done. Nice!' : 'Optional. Tick it if you did it.'}</span><button class="tick" data-act="twist" aria-label="Twist done">✓</button></div></div>`;
   D.items.forEach((it, i) => {
-    const e = EX[it.k];
-    h += `<div class="exc" id="ex${i}"><div class="exh"><div><b>${esc(e.n)}</b><small>${e.t==='c' ? esc(e.r) : `${e.s} × ${esc(e.r)}${e.rest?' · rest '+e.rest+'s':''}`}</small></div><span class="kc">~${itemKcal(it,bw) || plannedKcal(it.k,bw)} kcal</span></div>
-      <div class="last">${esc(lastText(it.k))}</div>`;
-    if (e.t === 'c') {
-      h += `<div class="set ${it.d?'done':''}"><span>·</span><label><input class="f" data-i="${i}" data-f="min" inputmode="decimal" value="${esc(it.min)}" placeholder="${e.min}" aria-label="Minutes"><i>min</i></label>
-        ${e.run ? `<label><input class="f" data-i="${i}" data-f="km" inputmode="decimal" value="${esc(it.km)}" placeholder="km" aria-label="Distance"><i>km</i></label>` : '<span></span>'}
-        <button class="tick" data-act="tickc" data-i="${i}" aria-label="Done">✓</button></div>`;
-    } else {
-      h += it.sets.map((s,j)=>setRow(e,i,j,s)).join('') + `<button class="addset" data-act="addset" data-i="${i}">+ Add set</button>`;
+    const e = EX[it.k], st = itemState(it), open = D.open === i;
+    h += `<div class="exc ${open ? 'open' : ''} st-${st}" id="ex${i}"><button class="exrow" data-act="toggleex" data-i="${i}" aria-expanded="${open}">
+      <span class="exn">${st === 'done' ? '✓' : st === 'skip' ? '–' : i + 1}</span><span class="exm"><b>${esc(e.n)}</b><small>${esc(exSummary(it))}</small></span>
+      <span class="kc">~${itemKcal(it,bw) || plannedKcal(it.k,bw)} kcal</span><span class="chev">›</span></button>`;
+    if (open) {
+      h += `<div class="exb"><div class="tip">${esc(CUE[it.k] || '')}</div><div class="last">${esc(lastText(it.k))}</div>`;
+      if (st === 'skip') h += `<button class="btn ghost small" data-act="unskip" data-i="${i}">Undo, I'll do it</button>`;
+      else {
+        if (e.t === 'c') {
+          h += `<div class="set ${it.d?'done':''}"><span>·</span><label><input class="f" data-i="${i}" data-f="min" inputmode="decimal" value="${esc(it.min)}" placeholder="${e.min}" aria-label="Minutes"><i>min</i></label>
+            ${e.run || e.walk ? `<label><input class="f" data-i="${i}" data-f="km" inputmode="decimal" value="${esc(it.km)}" placeholder="km" aria-label="Distance"><i>km</i></label>` : '<span></span>'}
+            <button class="tick" data-act="tickc" data-i="${i}" aria-label="Done">✓</button></div>`;
+        } else h += it.sets.map((s,j)=>setRow(e,i,j,s)).join('') + `<button class="addset" data-act="addset" data-i="${i}">+ Add set</button>`;
+        h += `<div class="row" style="margin-top:10px">${st !== 'done' ? `<button class="btn ghost small" data-act="skipex" data-i="${i}">No, skip this one</button>` : ''}${e.t !== 'c' && st !== 'done' ? `<button class="btn small" data-act="yesall" data-i="${i}">Yes, did all sets</button>` : ''}</div>`;
+      }
+      h += `</div>`;
     }
     h += `</div>`;
   });
@@ -894,7 +1152,6 @@ function vWorkout() {
     <button class="btn ghost wide" style="margin-top:8px" data-act="discard">${S.conf==='discard' ? 'Tap again to discard this workout' : 'Discard workout'}</button></div>`;
   return h;
 }
-
 function vWeight() {
   const r = S.wr, x0 = rangeStart(r).getTime(), x1 = new Date().setHours(0,0,0,0);
   const raw = Object.values(S.days).filter(d=>d.kg).map(d=>[parse(d.date).getTime(), d.kg, d.date]).sort((a,b)=>a[0]-b[0]);
@@ -1007,7 +1264,9 @@ function render() {
 // ---------------- workout actions ----------------
 function startWorkout(pk) {
   const date = today();
-  S.draft = {plan:pk, date, start:Date.now(), items: PLAN[pk].ex.map(k => {
+  S.preview = null; S.askWhy = false; S.pvOpen = -1;
+  if (S.days[date]?.ans === 'no') saveDay(date, {ans:null, why:null});
+  S.draft = {plan:pk, date, start:Date.now(), open:0, items: PLAN[pk].ex.map(k => {
     const e = EX[k], last = lastItem(k);
     if (e.t === 'c') return {k, min:'', km:'', d:false};
     const ls = last ? last.sets.filter(s=>s.d) : [];
@@ -1030,6 +1289,7 @@ async function finish() {
     kcal: items.reduce((a,it)=>a+it.kcal,0), items: items.map(it => EX[it.k].t==='c' ? {k:it.k, min:num(it.min), km:num(it.km), d:true, kcal:it.kcal}
       : {k:it.k, kcal:it.kcal, sets: it.sets.filter(s=>s.d).map(s=>({w:num(s.w), r:num(s.r), d:true}))})};
   if (D.twist) sess.twist = true;
+  const skipped = D.items.filter(it => it.skip).map(it => it.k); if (skipped.length) sess.skipped = skipped;
   const id = 's' + sess.ts;
   if (!S.base) S.base = gsnap();
   S.sessions = [{id, ...sess}, ...S.sessions.filter(s=>s.id!==id)];
@@ -1047,16 +1307,21 @@ async function finish() {
   countUp($('#xpc'), out.xp); confetti(out.lvl ? 180 : 130);
 }
 
+function advance() { const n = firstOpen(); S.draft.open = n; if (n >= 0) setTimeout(() => $('#ex' + n)?.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'start'}), 60); }
+function floatAt(r, txt) { if (calm()) return; const d = document.createElement('div'); d.className = 'xpf'; d.textContent = txt;
+  d.style.left = (r.left + r.width/2 - 22) + 'px'; d.style.top = (r.top - 8) + 'px'; document.body.append(d); setTimeout(() => d.remove(), 1000); }
+
 // ---------------- working / resting dock ----------------
 function nextSet() {
   for (const [i, it] of S.draft.items.entries()) { const e = EX[it.k];
+    if (it.skip) continue;
     if (e.t === 'c') { if (!it.d) return {i, txt:`${e.n} · ${e.r}`}; continue; }
     const j = it.sets.findIndex(x => !x.d); if (j < 0) continue; const x = it.sets[j];
     const load = e.t === 'time' ? (x.r ? x.r + ' s' : '') : [num(x.w) ? (e.t === 'w' ? num(x.w) + ' kg' : '+' + num(x.w) + ' kg') : '', x.r ? '× ' + x.r : ''].filter(Boolean).join(' ');
     return {i, txt:`Set ${j+1} of ${it.sets.length} · ${e.n}${load ? ' · ' + load : ''}`}; }
   return null;
 }
-function progressFrac() { let a = 0, b = 0; for (const it of S.draft.items) { if (EX[it.k].t === 'c') { b++; if (it.d) a++; } else { b += it.sets.length; a += it.sets.filter(x => x.d).length; } } return b ? a / b : 0; }
+function progressFrac() { let a = 0, b = 0; for (const it of S.draft.items) { if (it.skip) { a++; b++; continue; } if (EX[it.k].t === 'c') { b++; if (it.d) a++; } else { b += it.sets.length; a += it.sets.filter(x => x.d).length; } } return b ? a / b : 0; }
 let dockState = '';
 function updateDock() {
   const d = $('#dock'), D = S.draft;
@@ -1083,26 +1348,46 @@ setInterval(updateDock, 500);
 // ---------------- events ----------------
 document.addEventListener('click', ev => {
   const tb = ev.target.closest('[data-tab]');
-  if (tb) { S.tab = tb.dataset.tab; S.conf=''; S.err=''; render(); scrollTo(0,0); return; }
+  if (tb) { if (tb.dataset.tab === 'today' && S.tab === 'today') S.preview = null; S.tab = tb.dataset.tab; S.conf=''; S.err=''; S.askWhy = false; render(); scrollTo(0,0); return; }
   if (ev.target === $('#ov')) { $('#ov').classList.remove('on'); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i, j = +b.dataset.s;
   if (a !== 'discard' && a !== 'delkg' && a !== 'delsess' && a !== 'scoff') S.conf = '';
   if (a === 'start') startWorkout(v);
-  else if (a === 'tick') { const D = S.draft, s = D.items[i].sets[j], e = EX[D.items[i].k]; s.d = !s.d;
-    if (s.d) { S.just = i+'-'+j; if (e.rest) { D.restEnd = Date.now() + e.rest*1000; D.restTotal = e.rest; } } else D.restEnd = 0;
-    saveDraft(); render(); if (s.d) xpFloat($(`[data-act=tick][data-i="${i}"][data-s="${j}"]`), '+' + XPR.set + ' XP'); }
-  else if (a === 'tickc') { const it = S.draft.items[i]; it.d = !it.d; if (it.d && !it.min) it.min = EX[it.k].min; saveDraft(); render();
-    if (it.d) xpFloat($(`[data-act=tickc][data-i="${i}"]`), '+' + Math.min(60, Math.round(num(it.min))) + ' XP'); }
+  else if (a === 'tick') { const D = S.draft, it = D.items[i], s = it.sets[j], e = EX[it.k]; s.d = !s.d;
+    if (s.d) { S.just = i+'-'+j; if (!s.r) s.r = String(e.r).match(/\d+/)?.[0] || ''; if (e.rest) { D.restEnd = Date.now() + e.rest*1000; D.restTotal = e.rest; } } else D.restEnd = 0;
+    const btn = () => $(`[data-act=tick][data-i="${i}"][data-s="${j}"]`);
+    if (s.d && itemState(it) === 'done') { const r0 = btn()?.getBoundingClientRect(); advance(); saveDraft(); render(); if (r0) floatAt(r0, '+' + XPR.set + ' XP'); }
+    else { saveDraft(); render(); if (s.d) xpFloat(btn(), '+' + XPR.set + ' XP'); } }
+  else if (a === 'tickc') { const it = S.draft.items[i]; it.d = !it.d; if (it.d && !it.min) it.min = EX[it.k].min;
+    const r0 = $(`[data-act=tickc][data-i="${i}"]`)?.getBoundingClientRect(); if (it.d) advance(); saveDraft(); render();
+    if (it.d && r0) floatAt(r0, '+' + Math.min(60, Math.round(num(it.min))) + ' XP'); }
+  else if (a === 'toggleex') { S.draft.open = S.draft.open === i ? -1 : i; saveDraft(); render(); if (S.draft.open === i) setTimeout(() => $('#ex' + i)?.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'start'}), 20); }
+  else if (a === 'skipex') { S.draft.items[i].skip = true; S.draft.restEnd = 0; advance(); saveDraft(); render(); toast(`Skipped ${esc(EX[S.draft.items[i].k].n)}. No problem.`); }
+  else if (a === 'unskip') { S.draft.items[i].skip = false; S.draft.open = i; saveDraft(); render(); }
+  else if (a === 'yesall') { const it = S.draft.items[i], e = EX[it.k], w0 = it.sets.find(x => num(x.w))?.w ?? '';
+    if (e.t === 'w' && !it.sets.some(x => num(x.w))) { toast('Add the weight you used first'); $(`[data-i="${i}"][data-s="0"][data-f="w"]`)?.focus(); return; }
+    const r0 = b.getBoundingClientRect();
+    it.sets.forEach(x => { if (!x.d) { x.d = true; if (!x.r) x.r = String(e.r).match(/\d+/)?.[0] || ''; if (e.t === 'w' && !num(x.w)) x.w = w0; } });
+    S.draft.restEnd = 0; advance(); saveDraft(); render(); floatAt(r0, '+' + it.sets.length * XPR.set + ' XP'); }
+  else if (a === 'openset') { S.preview = v; S.pvOpen = -1; S.askWhy = false; render(); scrollTo(0, 0); }
+  else if (a === 'closeprev') { S.preview = null; S.askWhy = false; render(); }
+  else if (a === 'pvtoggle') { S.pvOpen = S.pvOpen === i ? -1 : i; render(); }
+  else if (a === 'ansyes') startWorkout(v);
+  else if (a === 'ansno') { S.askWhy = !S.askWhy; render(); }
+  else if (a === 'why') { saveDay(today(), {ans:'no', why:v || null}); S.askWhy = false; S.preview = null; render(); scrollTo(0, 0); toast(esc(sayFor('no', today() + v))); }
+  else if (a === 'wear') { const o = OUTFITS.find(x => x.id === v), w = {...wearing()};
+    if (w[v]) delete w[v]; else { OUTFITS.filter(x => x.slot === o.slot).forEach(x => delete w[x.id]); w[v] = true; }
+    OUTFIT = w; try { localStorage.setItem('liftlog-outfit', JSON.stringify(w)); } catch(e) {} render(); }
   else if (a === 'twist') { S.draft.twist = !S.draft.twist; saveDraft(); render(); if (S.draft.twist) { xpFloat($('[data-act=twist]'), '+' + XPR.twist + ' XP'); confetti(40); } }
-  else if (a === 'godock') { if (S.tab !== 'today') { S.tab = 'today'; render(); } const nx = nextSet(); if (nx) setTimeout(() => $('#ex' + nx.i)?.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'center'}), 30); }
+  else if (a === 'godock') { const nx = nextSet(); if (nx) S.draft.open = nx.i; S.tab = 'today'; render(); if (nx) setTimeout(() => $('#ex' + nx.i)?.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'start'}), 30); }
   else if (a === 'gofinish') { if (S.tab !== 'today') { S.tab = 'today'; render(); } setTimeout(() => $('[data-act=finish]')?.scrollIntoView({behavior:'smooth', block:'center'}), 30); }
   else if (a === 'ovclose') { $('#ov').classList.remove('on'); }
   else if (a === 'skins') { S.skinOpen = !S.skinOpen; render(); if (S.skinOpen) scrollTo(0, 0); }
   else if (a === 'skin') { applySkin(v); render(); }
   else if (a === 'addset') { const ss = S.draft.items[i].sets, l = ss[ss.length-1] || {}; ss.push({w:l.w ?? '', r:l.r ?? '', d:false}); saveDraft(); render(); }
   else if (a === 'finish') finish();
-  else if (a === 'discard') { if (S.conf === 'discard') { S.draft = null; S.conf=''; saveDraft(); } else S.conf = 'discard'; render(); }
+  else if (a === 'discard') { if (S.conf === 'discard') { S.draft = null; S.conf=''; saveDraft(); S.preview = null; } else S.conf = 'discard'; render(); }
   else if (a === 't30') { if (S.draft?.restEnd) { S.draft.restEnd += 30000; S.draft.restTotal = (S.draft.restTotal || 60) + 30; saveDraft(); updateDock(); } }
   else if (a === 'tskip') { if (S.draft) { S.draft.restEnd = 0; saveDraft(); updateDock(); } }
   else if (a === 'closesum') { S.summary = null; render(); }
