@@ -14,8 +14,13 @@
    PICTURE: the live workout sheet itself; charts as plain lines on a grid.
    COLOUR+TYPE: ink ground header, signal orange accent, green ticks; Barlow Condensed figures, Barlow text.
    LAYOUT: one 560px column, sticky bottom tabs, cards that stack. */
-:root{color-scheme:light dark;--bg:light-dark(#F3F4F6,#0E1013);--card:light-dark(#FFFFFF,#181B20);--ink:light-dark(#14171C,#ECEEF1);--mut:light-dark(#5E6670,#9AA2AC);--line:light-dark(#E2E5E9,#2A2F36);--acc:#F25C05;--acc2:light-dark(#FFE8DA,#3A2416);--ok:#2B9348;--ok2:light-dark(#E3F6E8,#16301F);--head:#15181D}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,[data-skin=ember]{color-scheme:dark;--bg:#0F1114;--card:#1A1D22;--ink:#EEF0F3;--mut:#9AA2AC;--line:#2A2F36;--acc:#FF6B1A;--acc2:#3A2416;--ok:#34C25B;--ok2:#163020;--head:#08090B;--hink:#fff;--gold:#FFC53D;--onacc:#fff}
+@media (prefers-color-scheme:light){:root:not([data-skin]){color-scheme:light;--bg:#F3F4F6;--card:#fff;--ink:#14171C;--mut:#5E6670;--line:#E2E5E9;--acc:#F25C05;--acc2:#FFE8DA;--ok:#2B9348;--ok2:#E3F6E8;--head:#15181D;--hink:#fff;--gold:#E8A400;--onacc:#fff}}
+[data-skin=daylight]{color-scheme:light;--bg:#F3F4F6;--card:#fff;--ink:#14171C;--mut:#5E6670;--line:#E2E5E9;--acc:#F25C05;--acc2:#FFE8DA;--ok:#2B9348;--ok2:#E3F6E8;--head:#15181D;--hink:#fff;--gold:#E8A400;--onacc:#fff}
+[data-skin=ocean]{color-scheme:dark;--bg:#07131F;--card:#0E2033;--ink:#E6F1FA;--mut:#8FA7BC;--line:#1C3550;--acc:#22C3E6;--acc2:#0B3346;--ok:#3DDC97;--ok2:#0D3328;--head:#041019;--hink:#E6F1FA;--gold:#FFD166;--onacc:#04131D}
+[data-skin=forest]{color-scheme:dark;--bg:#0D140F;--card:#152018;--ink:#E8F2EA;--mut:#93A898;--line:#243528;--acc:#A3E635;--acc2:#283A12;--ok:#4ADE80;--ok2:#12301C;--head:#08100A;--hink:#E8F2EA;--gold:#FACC15;--onacc:#0D140F}
+[data-skin=sakura]{color-scheme:light;--bg:#FFF4F6;--card:#fff;--ink:#2A1720;--mut:#8A6676;--line:#F6D9E2;--acc:#E0457B;--acc2:#FFE1EB;--ok:#2F9E6E;--ok2:#E2F5EC;--head:#E0457B;--hink:#fff;--gold:#E8A400;--onacc:#fff;--hacc:#FFE1EB}
+[data-skin=grape]{color-scheme:dark;--bg:#120E1A;--card:#1C1628;--ink:#F1ECF8;--mut:#A79BB8;--line:#2E2540;--acc:#B98CFF;--acc2:#2E2148;--ok:#5EEAD4;--ok2:#123331;--head:#0B0812;--hink:#F1ECF8;--gold:#FFD166;--onacc:#120E1A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.num{font-family:"Roboto Condensed","Arial Narrow",Roboto,system-ui,sans-serif;font-weight:700;letter-spacing:.2px;margin:0}
@@ -25,18 +30,18 @@ button,input,select{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-header{background:var(--head);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
+header{background:var(--head);color:var(--hink);padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
 header .in{max-width:560px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 header h1{font-size:30px;line-height:1}
-header h1 b{color:var(--acc)}
-header small{color:#AEB5BF;font-size:14px}
+header h1 b{color:var(--hacc,var(--acc))}
+header small{opacity:.72;font-size:14px}
 main{max-width:560px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
 .card h2{font-size:22px;line-height:1.1}
 .mut{color:var(--mut)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{justify-content:space-between}
-.btn{min-height:48px;border-radius:12px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.btn{min-height:48px;border-radius:12px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--acc);color:var(--onacc)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.small{min-height:40px;padding:0 14px;font-size:15px}
 .btn.wide{width:100%}
@@ -54,7 +59,7 @@ select.f{min-height:46px;border-radius:10px;border:1.5px solid var(--line);backg
 .banner{background:var(--acc2);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
 .ok{color:var(--ok)}
 </style>
-<header><div class="in"><div><h1>LIFT<b>LOG</b></h1><small id="hdate"></small></div><small id="hsync">Loading…</small></div></header>
+<header><div class="in"><div><h1>LIFT<b>LOG</b></h1><small id="hdate"></small></div><div style="display:flex;align-items:center;gap:10px"><small id="hsync" style="text-align:right">Loading…</small><button id="skinbtn" data-act="skins" aria-label="Themes"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1 .2-2.2 1.3-2.2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></button></div></div></header>
 <main id="app"><div class="card"><p class="mut">Loading your log…</p></div></main>
 
 <style>
@@ -75,9 +80,6 @@ select.f{min-height:46px;border-radius:10px;border:1.5px solid var(--line);backg
 .set.done input.f{background:var(--ok2);border-color:transparent}
 .addset{background:none;border:0;color:var(--acc);font-weight:700;padding:10px 0 0;cursor:pointer;min-height:40px}
 .pr{font-size:12px;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;background:var(--head);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:none;align-items:center;gap:12px;box-shadow:0 8px 24px #0005}
-#timer .num{font-size:26px}
-#timer button{min-height:40px;border-radius:999px;border:0;padding:0 14px;font-weight:700;background:#fff2;color:#fff;cursor:pointer}
 </style>
 
 <style>
@@ -93,16 +95,122 @@ svg text{fill:var(--mut);font:12px Roboto,system-ui,sans-serif}
 .habit input[type=checkbox]{width:24px;height:24px;accent-color:var(--ok);flex:none}
 .det{font-size:14px;color:var(--mut);padding:4px 0 6px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav button{background:none;border:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{background:none;border:0;min-height:62px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--acc)}
+
+/* motion */
+.enter>*{animation:up .38s both}.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(n+4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.set.just .tick{animation:pop .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.28)}}
+.xpf{position:fixed;z-index:60;font:700 17px "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gold);pointer-events:none;animation:xpf 1s ease-out forwards;text-shadow:0 1px 3px #0008}
+@keyframes xpf{to{opacity:0;transform:translateY(-44px)}}
+/* hero + level */
+.hero{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
+.say{position:relative;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15.5px;line-height:1.35;font-weight:500}
+.say::before{content:"";position:absolute;left:-8px;top:16px;border:8px solid transparent;border-right-color:var(--bg);border-left:0}
+.lvl{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;flex-wrap:wrap}
+.bar{height:10px;border-radius:999px;background:var(--bg);overflow:hidden;flex:1}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--gold));transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--acc2);color:var(--acc);white-space:nowrap}
+.pill svg{width:14px;height:14px}
+/* mascot */
+.pip{width:100%;height:auto;overflow:visible;display:block}
+.pip .a{display:none}
+.s-idle .a-idle,.s-lift .a-lift,.s-rest .a-rest,.s-cheer .a-cheer,.s-sleep .a-sleep{display:inline}
+.s-sleep .eo,.s-cheer .eo,.s-cheer .mo,.s-lift .mo{display:none}
+.pip .eo{transform-origin:50px 67px;animation:blink 4.2s infinite}
+@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+.pip .bd{transform-origin:50px 100px}
+.s-idle .bd{animation:breathe 3s ease-in-out infinite}
+.s-sleep .bd{animation:breathe 4.6s ease-in-out infinite}
+.s-rest .bd{animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035,.965)}}
+.s-lift .bd{animation:squat 1.2s ease-in-out infinite}
+@keyframes squat{50%{transform:translateY(3px) scale(1.05,.94)}}
+.s-lift .press{animation:press 1.2s ease-in-out infinite}
+@keyframes press{50%{transform:translateY(9px)}}
+.s-cheer .bd{animation:jump .75s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes jump{50%{transform:translateY(-10px)}}
+.pip .wave{transform-origin:81px 70px;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(-28deg)}75%{transform:rotate(6deg)}}
+.pip .zz{animation:zz 2.6s ease-in infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(9px,-16px)}}
+.pip .spark{transform-box:fill-box;transform-origin:center;animation:spark 1s ease-in-out infinite}
+@keyframes spark{50%{opacity:.25;transform:scale(.55)}}
+.pip .drop{animation:drop 1.5s ease-in infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.pip .sip{transform-origin:81px 72px;animation:sip 3s ease-in-out infinite}
+@keyframes sip{0%,40%,100%{transform:rotate(0)}55%,80%{transform:rotate(-18deg)}}
+/* dock: working / resting */
+#dock{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:15;display:none;padding:0 10px 8px}
+#dock .in{max-width:560px;margin:0 auto;background:var(--head);color:var(--hink);border-radius:20px;padding:8px 12px 10px 8px;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 10px;align-items:center;box-shadow:0 10px 30px #0007;animation:up .35s both}
+#dock .st{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
+#dock .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.1s infinite}
+#dock.rest .dot{background:var(--gold)}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+#dock .big{font:700 30px/1.05 "Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#dock .nx{font-size:14px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dock button{min-height:42px;border-radius:999px;border:0;padding:0 13px;font-weight:700;background:#ffffff24;color:inherit;cursor:pointer}
+#dock .rb{grid-column:1/-1;height:5px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+#dock .rb i{display:block;height:100%;background:var(--ok);border-radius:3px;transition:width .5s linear}
+#dock.rest .rb i{background:var(--gold)}
+#dock.go .in{animation:go .5s 3}
+@keyframes go{50%{transform:scale(1.04);box-shadow:0 0 0 4px var(--ok)}}
+body.docked main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+/* challenges, quest, badges */
+.ch{padding:12px 0;border-top:1px solid var(--line)}.ch:first-of-type{border-top:0}
+.ch b{font-size:16.5px}
+.ch.done .bar i{background:var(--ok)}
+.chk{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ok);color:#fff;font-size:14px;font-weight:700;flex:none}
+.quest{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center}
+.quest .qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--acc2);color:var(--acc)}
+.quest .qi svg{width:26px;height:26px}
+.quest.ok .qi{background:var(--ok2);color:var(--ok)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:12px}
+.bdg{text-align:center;font-size:13.5px;font-weight:600;line-height:1.25;padding:10px 6px;border-radius:14px;background:var(--bg)}
+.bdg svg{width:54px;height:54px;display:block;margin:0 auto 6px}
+.bdg.off{opacity:.42;filter:grayscale(1)}
+.bdg small{display:block;color:var(--mut);font-size:12px;font-weight:400;margin-top:2px}
+.exc.twist{border:1.5px dashed var(--acc)}.exc.twist.done{border-style:solid;border-color:var(--ok)}
+/* overlay, toasts, confetti */
+#ov{position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:center;padding:70px 20px 20px}
+#ov.on{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+#ov .box{background:var(--card);border-radius:24px;max-width:380px;width:100%;padding:20px;text-align:center;animation:boing .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes boing{from{transform:scale(.6);opacity:0}}
+#ov .pipw{width:130px;margin:-74px auto 6px}
+#ov h2{font-size:28px}
+#ov .xpbig{font:700 46px/1.1 "Roboto Condensed","Arial Narrow",sans-serif;color:var(--gold);margin:4px 0}
+#ov ul{list-style:none;padding:0;margin:10px 0 14px;text-align:left}
+#ov li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+#ov li b{white-space:nowrap}
+#toasts{position:fixed;top:calc(10px + env(safe-area-inset-top));left:0;right:0;z-index:55;display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{background:var(--head);color:var(--hink);border:1px solid #ffffff22;border-radius:14px;padding:10px 16px;font-weight:600;box-shadow:0 8px 24px #0007;animation:tin .4s cubic-bezier(.3,1.4,.5,1),tout .4s 2.9s forwards;max-width:420px}
+.toast b{color:var(--gold)}
+@keyframes tin{from{transform:translateY(-30px);opacity:0}}
+@keyframes tout{to{transform:translateY(-30px);opacity:0}}
+#fx{position:fixed;inset:0;z-index:58;pointer-events:none;width:100%;height:100%}
+/* themes */
+#skinbtn{background:#ffffff1c;border:0;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:inherit;flex:none}
+#skinbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.skin{border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;background:var(--card);text-align:center;font-weight:600;font-size:14px;min-height:44px}
+.skin.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.skin i{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-bottom:6px}.skin i b{flex:1}
 </style>
 
-<div id="timer" role="status"><span>Rest</span><span class="num" id="tleft">1:30</span><button data-act="t30">+30s</button><button data-act="tskip">Skip</button></div>
+<div id="dock" role="status" aria-live="polite"></div>
+<div id="ov" role="dialog" aria-modal="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <nav><div class="in">
 <button data-tab="today"><svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M3 8v8M21 8v8M6 12h12"/></svg>Workout</button>
+<button data-tab="quests"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Quests</button>
 <button data-tab="weight"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 9a4 4 0 0 1 6 0M12 12l2-3"/></svg>Body</button>
 <button data-tab="progress"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progress</button>
 <button data-tab="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
@@ -237,6 +345,8 @@ function persist(noSync) {
     localStorage.setItem(KEY, JSON.stringify({v:1, sessions:S.sessions, days:S.days, settings:S.set, tomb:S.tomb, lastBackup:S.lastBackup||0}));
     S.sync = 'ok';
   } catch(e) { S.sync = 'off'; S.err = e && e.name === 'QuotaExceededError' ? 'Phone storage for this app is full. Export a backup and delete old workouts.' : "Couldn't save. Your browser may be blocking storage (private mode?)."; }
+  S.ver = (S.ver||0) + 1;
+  setTimeout(() => checkProgress(!!noSync), 0);
   if (!noSync) scheduleSync(4000);
 }
 function write(path, data) {
@@ -439,30 +549,298 @@ function avg7(date) {
   return vals.length ? r1(vals.reduce((a,b)=>a+b,0)/vals.length) : null;
 }
 
+
+// ---------------- game: XP, levels, challenges, badges ----------------
+S.ver = 0; S.base = null; S.lastTab = '';
+const XPR = {set:5, workout:50, pr:25, twist:30, kg:10, habit:15, quest:20, chal:100};
+const TITLES = ['Rookie','Regular','Grinder','Iron apprentice','Iron knight','Steel warrior','Titan','Legend'];
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const wkOf = ds => iso(weekStart(parse(ds)));
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { return () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { a = [...a]; for (let i = a.length-1; i > 0; i--) { const j = Math.floor(r()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function levelOf(xp) { let L = 1, need = 200, acc = 0; while (xp >= acc + need) { acc += need; L++; need = 200 + 100*(L-1); }
+  return {L, into: xp - acc, need, title: TITLES[Math.min(Math.floor((L-1)/5), TITLES.length-1)]}; }
+const doneSets = it => (it.sets || []).filter(x => x.d);
+const topVal = it => { const e = EX[it.k]; return !e || e.t === 'c' ? 0 : METRICS[e.t][0][2](it); };
+const fmtT = sec => Math.floor(sec/60) + ':' + pad(sec % 60);
+
+const TWISTS = {
+  MON:['Tempo bench: take 3 slow seconds to lower every rep','Finisher: 30 push-ups in as few sets as you can','Pause rows: hold each rep for 1 s at the top','Add one extra set of pull-up negatives','Slow dips: 3 s down on every rep'],
+  WED:['Drop set: on your last lateral raise set, go lighter and keep going','21s: on your last curl set do 7 bottom-half, 7 top-half, 7 full reps','Plank finisher: one max-effort hold at the end','Superset curls and hammer curls with no rest between','Face pulls: squeeze for 2 s at your ears'],
+  FRI:['Pause squats: hold 2 s at the bottom of every rep','Slow Romanian deadlifts: 3 s on the way down','Wall-sit finisher: one max hold','Calf raises: pause 1 s at the top and bottom','Lunges: 2 extra steps per leg'],
+  SAT:['Negative split: run the second half a bit faster than the first','Add four 20 s pickups in the last 10 minutes','Finish with a 5 min walk and a calf stretch','Run 10 minutes without looking at the screen','Set a 2% incline for the middle 10 minutes'],
+  REST:['Do one extra set of push-ups','Spread 3 rounds of chin tucks through the day','Take a 20 minute walk after dinner'],
+};
+const twistFor = (plan, ws) => { const a = TWISTS[plan] || TWISTS.REST; return a[hash(ws + plan) % a.length]; };
+
+const QUESTS = [
+  {id:'kg', t:() => 'Weigh in this morning', f:d => !!d.kg, i:'scale'},
+  {id:'posture', t:() => 'Do your posture routine', f:d => !!d.posture, i:'spine'},
+  {id:'protein', t:() => `Hit ${S.set.protein} g of protein`, f:d => !!d.protein, i:'leaf'},
+  {id:'steps', t:() => `Walk ${S.set.steps.toLocaleString()} steps`, f:d => num(d.steps) >= S.set.steps, i:'shoe'},
+];
+const questFor = date => QUESTS[hash('q' + date) % QUESTS.length];
+
+function chalFor(ws) {
+  const we = iso(addDays(parse(ws), 7)), lws = iso(addDays(parse(ws), -7));
+  const W = S.sessions.filter(x => x.date >= ws && x.date < we), LW = S.sessions.filter(x => x.date >= lws && x.date < ws), B = S.sessions.filter(x => x.date < ws);
+  const D = Object.values(S.days).filter(d => d.date >= ws && d.date < we);
+  const r = rng(hash('chal' + ws)), T = [];
+  const its = (ss, k) => ss.flatMap(x => (x.items || []).filter(i => i.k === k).map(i => ({...i, date:x.date})));
+  T.push({id:'allfour', cat:'train', t:'Full house', d:'Complete all 4 workouts this week', target:4, prog:W.filter(x => x.plan !== 'REST').length});
+  const cands = Object.keys(EX).filter(k => EX[k].t === 'w').map(k => { let bw = 0, br = 0;
+    for (const it of its(B, k)) for (const st of doneSets(it)) { const w = num(st.w), rr = num(st.r); if (w > bw || (w === bw && rr > br)) { bw = w; br = rr; } }
+    return {k, bw, br}; }).filter(c => c.bw > 0);
+  if (cands.length) { const c = cands[Math.floor(r() * cands.length)]; let ok = 0;
+    for (const it of its(W, c.k)) for (const st of doneSets(it)) if (num(st.w) > c.bw || (num(st.w) === c.bw && num(st.r) > c.br)) ok = 1;
+    T.push({id:'beat', cat:'train', t:'Beat your best', d:`${EX[c.k].n}: more than ${c.bw} kg, or ${c.bw} kg for ${c.br + 1}+ reps`, target:1, prog:ok}); }
+  const negs = ss => its(ss, 'negpull').reduce((a, it) => a + doneSets(it).reduce((b, x) => b + num(x.r), 0), 0);
+  { const tg = Math.max(12, negs(LW) + 2); T.push({id:'neg', cat:'train', t:'Negative energy', d:`Do ${tg} pull-up negative reps this week`, target:tg, prog:negs(W)}); }
+  const vol = ss => ss.reduce((a, x) => a + (x.items || []).reduce((b, it) => EX[it.k]?.t === 'w' ? b + doneSets(it).reduce((c, y) => c + num(y.w)*num(y.r), 0) : b, 0), 0);
+  { const lv = vol(LW); if (lv > 0) { const tg = Math.round(lv * 1.05 / 10) * 10;
+    T.push({id:'vol', cat:'train', t:'Heavier week', d:`Lift ${tg.toLocaleString()} kg of total volume, 5% more than last week`, target:tg, prog:Math.round(vol(W)), unit:'kg'}); } }
+  { const runs = its(B, 'run').sort((a, b) => b.date.localeCompare(a.date)); const tg = runs.length ? Math.round(num(runs[0].min) + 5) : 30;
+    T.push({id:'run', cat:'train', t:runs.length ? 'Go the distance' : 'First run', d:runs.length ? `Run for ${tg} min, 5 more than last time` : `Log a run of ${tg}+ minutes`, target:tg, prog:Math.max(0, ...its(W, 'run').map(i => num(i.min))), unit:'min'}); }
+  { const cm = W.reduce((a, x) => a + (x.items || []).reduce((b, it) => EX[it.k]?.t === 'c' ? b + num(it.min) : b, 0), 0);
+    T.push({id:'cardio', cat:'train', t:'Engine room', d:'Do 100 minutes of cardio this week', target:100, prog:Math.round(cm), unit:'min'}); }
+  T.push({id:'early', cat:'train', t:'Early bird', d:'Finish 3 workouts before 8 am', target:3, prog:W.filter(x => x.ts && new Date(x.ts).getHours() < 8 && iso(new Date(x.ts)) === x.date).length});
+  T.push({id:'twist', cat:'train', t:'Plot twist', d:'Complete 2 weekly twists', target:2, prog:W.filter(x => x.twist).length});
+  const cnt = f => D.filter(f).length;
+  T.push({id:'posture', cat:'habit', t:'Stand tall', d:'Do the posture routine on 5 days', target:5, prog:cnt(d => d.posture)});
+  T.push({id:'protein', cat:'habit', t:'Protein pro', d:`Hit ${S.set.protein} g of protein on 5 days`, target:5, prog:cnt(d => d.protein)});
+  T.push({id:'weigh', cat:'habit', t:'Check-in', d:'Weigh in on 5 mornings', target:5, prog:cnt(d => d.kg)});
+  T.push({id:'steps', cat:'habit', t:'Step it up', d:`Hit ${S.set.steps.toLocaleString()} steps on 4 days`, target:4, prog:cnt(d => num(d.steps) >= S.set.steps)});
+  const tr = shuffle(T.filter(x => x.cat === 'train'), r), hb = shuffle(T.filter(x => x.cat === 'habit'), r);
+  return [tr[0], hb[0], tr[1]].map(c => ({...c, prog:Math.min(c.prog, c.target), done:c.prog >= c.target}));
+}
+
+const ICONP = {
+  dumbbell:'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12', star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+  flame:'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.5 3 2.5 3-1-3 0-6 .5-8.5z', bolt:'M13 2L4 14h7l-1 8 9-12h-7z',
+  scale:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 10a4 4 0 0 1 6 0M12 13l1.5-2.5', crown:'M3 8l4 4 5-7 5 7 4-4-2 11H5z',
+  spine:'M12 3v18M9 6h6M8 10h8M9 14h6M10 18h4', leaf:'M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7',
+  shoe:'M3 15h18v4H3zM3 15l1-8 5 2 3-3 2 2c2 0 5 2 7 7', sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+  spark:'M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3',
+};
+const icon = (k, fill) => `<svg viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${fill ? 0 : 2}" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONP[k]}"/></svg>`;
+const BADGES = [
+  ['first','First rep','Finish your first workout','dumbbell',g => g.workouts >= 1],
+  ['w10','Regular','10 workouts','dumbbell',g => g.workouts >= 10],
+  ['w25','Committed','25 workouts','dumbbell',g => g.workouts >= 25],
+  ['w50','Iron will','50 workouts','crown',g => g.workouts >= 50],
+  ['w100','Centurion','100 workouts','crown',g => g.workouts >= 100],
+  ['pr1','New best','Set a personal best','star',g => g.prs >= 1],
+  ['pr10','Record breaker','10 personal bests','star',g => g.prs >= 10],
+  ['full','Full house','4 workouts in one week','bolt',g => g.maxWeek >= 4],
+  ['streak4','On a roll','4-week streak','flame',g => g.bestStreak >= 4],
+  ['streak12','Unstoppable','12-week streak','flame',g => g.bestStreak >= 12],
+  ['kg2','First 2 kg','Lose 2 kg','scale',g => g.lost >= 2],
+  ['kg5','Halfway there','Lose 5 kg','scale',g => g.lost >= 5],
+  ['goal','Goal!','Reach your goal weight','crown',g => g.goalHit],
+  ['posture7','Stand tall','Posture 7 days in a row','spine',g => g.postureBest >= 7],
+  ['protein7','Protein week','Protein 7 days in a row','leaf',g => g.proteinBest >= 7],
+  ['steps7','Walker','Step goal 7 days in a row','shoe',g => g.stepsBest >= 7],
+  ['early10','Early bird','10 workouts done before 8 am','sun',g => g.early >= 10],
+  ['run10','10K','Run 10 km in one go','shoe',g => g.run10],
+  ['neg50','Hang tough','50 pull-up negative reps','bolt',g => g.negTotal >= 50],
+  ['twist5','Twister','Complete 5 weekly twists','spark',g => g.twists >= 5],
+  ['chal10','Challenger','Complete 10 challenges','star',g => g.chalDone >= 10],
+  ['lvl10','Level 10','Reach level 10','crown',g => g.L >= 10],
+];
+const medal = k => `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="var(--acc)"/><circle cx="30" cy="30" r="22.5" fill="none" stroke="var(--onacc)" stroke-opacity=".35" stroke-width="2"/><g transform="translate(18 18)" fill="none" stroke="var(--onacc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONP[k]}"/></g></svg>`;
+
+let G = null, Gver = -1;
+function game() {
+  if (G && Gver === S.ver) return G;
+  const ss = [...S.sessions].sort((a, b) => a.date.localeCompare(b.date) || (a.ts||0) - (b.ts||0));
+  let xp = 0, prs = 0, twists = 0, early = 0, negTotal = 0, run10 = false; const bestV = {}, sx = {}, wk = {};
+  for (const x of ss) { let gain = XPR.workout; const p = [];
+    for (const it of (x.items || [])) { const e = EX[it.k]; if (!e) continue;
+      if (e.t === 'c') { gain += Math.min(60, Math.round(num(it.min))); if (it.k === 'run' && num(it.km) >= 10) run10 = true; continue; }
+      gain += doneSets(it).length * XPR.set;
+      if (it.k === 'negpull') negTotal += doneSets(it).reduce((a, y) => a + num(y.r), 0);
+      const v = topVal(it); if (bestV[it.k] > 0 && v > bestV[it.k]) { gain += XPR.pr; prs++; p.push(e.n); } if (v > (bestV[it.k]||0)) bestV[it.k] = v; }
+    if (x.twist) { gain += XPR.twist; twists++; }
+    if (x.ts && new Date(x.ts).getHours() < 8 && iso(new Date(x.ts)) === x.date) early++;
+    if (x.plan !== 'REST') { const w = wkOf(x.date); wk[w] = (wk[w]||0) + 1; }
+    xp += gain; sx[x.id] = {xp:gain, prs:p}; }
+  const dk = Object.keys(S.days).sort();
+  for (const k of dk) { const d = S.days[k];
+    if (d.kg) xp += XPR.kg; if (d.posture) xp += XPR.habit; if (d.protein) xp += XPR.habit; if (num(d.steps) >= S.set.steps) xp += XPR.habit;
+    if (questFor(k).f(d)) xp += XPR.quest; }
+  const runBest = f => { let b = 0, cur = 0, prev = null; for (const k of dk) if (f(S.days[k])) { cur = prev && iso(addDays(parse(prev), 1)) === k ? cur + 1 : 1; prev = k; b = Math.max(b, cur); } return b; };
+  let chalDone = 0, streak = 0, bestStreak = 0;
+  const first = [ss[0]?.date, dk[0]].filter(Boolean).sort()[0], cw = iso(weekStart(new Date()));
+  if (first) for (let w = weekStart(parse(first)); iso(w) <= cw; w = addDays(w, 7)) { const ws = iso(w);
+    for (const c of chalFor(ws)) if (c.done) { chalDone++; xp += XPR.chal; }
+    if ((wk[ws]||0) >= 3) { streak++; bestStreak = Math.max(bestStreak, streak); } else if (ws !== cw) streak = 0; }
+  const kgDays = dk.filter(k => S.days[k].kg), lastAvg = kgDays.length ? avg7(kgDays[kgDays.length-1]) : null;
+  const g = {xp, ...levelOf(xp), prs, twists, early, negTotal, run10, sx, chalDone, streak, bestStreak,
+    workouts:ss.filter(x => x.plan !== 'REST').length, maxWeek:Math.max(0, ...Object.values(wk)),
+    lost:lastAvg ? S.set.start - lastAvg : 0, goalHit:lastAvg != null && lastAvg <= S.set.goal,
+    postureBest:runBest(d => d.posture), proteinBest:runBest(d => d.protein), stepsBest:runBest(d => num(d.steps) >= S.set.steps)};
+  g.badges = BADGES.filter(b => b[4](g)).map(b => b[0]);
+  G = g; Gver = S.ver; return g;
+}
+const gsnap = () => { const g = game(), t = today(); return {L:g.L, xp:g.xp, badges:new Set(g.badges), chal:chalFor(wkOf(t)).filter(c => c.done).map(c => c.id), quest:questFor(t).f(S.days[t] || {})}; };
+function checkProgress(quiet) {
+  const now = gsnap(), b = S.base; S.base = now;
+  const out = {lvl:0, badges:[], chal:[], xp:0, quest:false};
+  if (!b || quiet) return out;
+  out.lvl = now.L > b.L ? now.L : 0; out.xp = now.xp - b.xp; out.quest = now.quest && !b.quest;
+  out.badges = [...now.badges].filter(x => !b.badges.has(x)); out.chal = now.chal.filter(x => !b.chal.includes(x));
+  if (S.finishing) return out;
+  const ch = chalFor(wkOf(today()));
+  if (out.xp > 0 && !out.quest && !out.chal.length) toast(`<b>+${out.xp} XP</b>`);
+  if (out.quest) toast(`Daily quest complete <b>+${out.xp} XP</b>`);
+  out.chal.forEach(id => toast(`Challenge complete: ${esc(ch.find(c => c.id === id)?.t || '')} <b>+100 XP</b>`));
+  out.badges.forEach(id => toast(`Badge unlocked: <b>${esc(BADGES.find(x => x[0] === id)[1])}</b>`));
+  if (out.lvl) levelUp(out.lvl); else if (out.chal.length || out.badges.length || out.quest) confetti(out.quest && !out.chal.length && !out.badges.length ? 50 : 110);
+  return out;
+}
+
+// ---------------- mascot "Pip" ----------------
+const SAY = {
+  idle:['Ready when you are!','Small steps, big gains.','Shall we get strong today?','Chin tucked, shoulders back!','Packed your water bottle?','Every set counts. Let\'s go!','Future you says thanks.'],
+  rest:['Rest day! Muscles grow while you recover.','Easy walk and posture routine today.','Recovery is training too.','Stretch, hydrate, sleep early.'],
+  done:['Workout done. Proud of you!','Another one in the bank!','Look at you go!','That\'s how it\'s done!','Strong work today!'],
+  sat:['Run day! Keep it at chatting pace.','Easy miles today. Enjoy it!','Lace up, let\'s roll!'],
+};
+const sayFor = (k, seed) => { const a = SAY[k]; return a[hash(seed + k) % a.length]; };
+function pip(state) {
+  const arm = (d, cls) => `<path${cls ? ` class="${cls}"` : ''} d="${d}" stroke="#F07A32" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  return `<svg class="pip s-${state}" viewBox="0 0 100 106" aria-hidden="true"><defs><radialGradient id="pipg" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#FFD3AE"/><stop offset=".6" stop-color="#FFA060"/><stop offset="1" stop-color="#EE7530"/></radialGradient></defs>
+<ellipse cx="50" cy="101" rx="27" ry="4" fill="#0004"/>
+<g class="bd">
+<g class="a a-lift"><g class="press">${arm('M21 70 L19 24')}${arm('M79 70 L81 24')}<rect x="8" y="19" width="84" height="5" rx="2.5" fill="#6B7280"/><rect x="3" y="10" width="9" height="23" rx="3" fill="var(--acc)"/><rect x="88" y="10" width="9" height="23" rx="3" fill="var(--acc)"/></g></g>
+<g class="a a-cheer">${arm('M22 66 L9 42')}${arm('M78 66 L91 42')}<g fill="var(--gold)"><path class="spark" d="M8 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="spark" style="animation-delay:.4s" d="M93 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="spark" style="animation-delay:.7s" d="M50 4l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g></g>
+<path d="M50 30C73 30 85 48 85 67 85 87 71 98 50 98 29 98 15 87 15 67 15 48 27 30 50 30z" fill="url(#pipg)"/>
+<ellipse cx="50" cy="80" rx="21" ry="13" fill="#fff" opacity=".25"/>
+<path d="M17 55Q50 38 83 55L84 62Q50 45 16 62z" fill="var(--acc)"/><path d="M83 57l13-6-3 9 6 6-15-3z" fill="var(--acc)"/>
+<g class="eo"><ellipse cx="39" cy="68" rx="4.6" ry="5.8" fill="#2A1A14"/><ellipse cx="61" cy="68" rx="4.6" ry="5.8" fill="#2A1A14"/><circle cx="40.7" cy="65.8" r="1.7" fill="#fff"/><circle cx="62.7" cy="65.8" r="1.7" fill="#fff"/></g>
+<path class="a a-sleep" d="M34 69q5 4 10 0M56 69q5 4 10 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path class="a a-cheer" d="M34 70q5-6 10 0M56 70q5-6 10 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="29.5" cy="77" rx="4.6" ry="2.8" fill="#FF6F7D" opacity=".55"/><ellipse cx="70.5" cy="77" rx="4.6" ry="2.8" fill="#FF6F7D" opacity=".55"/>
+<path class="mo" d="M45 78q5 5 10 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path class="a a-cheer" d="M43.5 77q6.5 10 13 0z" fill="#2A1A14"/>
+<path class="a a-lift" d="M44 79q6 2.5 12 0" stroke="#2A1A14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path class="a a-lift drop" d="M86 44q3.5 5.5 0 8q-3.5-2.5 0-8z" fill="#7CC8FF"/>
+<g class="a a-idle">${arm('M19 73 L11 84')}${arm('M81 70 L91 57', 'wave')}</g>
+<g class="a a-rest">${arm('M19 73 L12 85')}<g class="sip">${arm('M81 72 L71 60')}<rect x="64" y="45" width="10" height="17" rx="3.5" fill="#7CC8FF"/><rect x="65.5" y="41" width="7" height="5" rx="1.5" fill="#3E8ED0"/></g></g>
+<g class="a a-sleep">${arm('M19 74 L14 86')}${arm('M81 74 L86 86')}<text class="zz" x="80" y="36" font-size="13" font-weight="700" fill="var(--mut)">z</text><text class="zz" style="animation-delay:1.3s" x="89" y="25" font-size="10" font-weight="700" fill="var(--mut)">z</text></g>
+<ellipse cx="38" cy="98" rx="9.5" ry="4.6" fill="#E0661F"/><ellipse cx="62" cy="98" rx="9.5" ry="4.6" fill="#E0661F"/>
+</g></svg>`;
+}
+
+// ---------------- effects ----------------
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(html) {
+  const box = $('#toasts'); while (box.children.length > 2) box.firstChild.remove();
+  const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = html; box.append(el); setTimeout(() => el.remove(), 3400);
+}
+function xpFloat(el, txt) {
+  if (!el || calm()) return; const r = el.getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'xpf'; d.textContent = txt; d.style.left = (r.left + r.width/2 - 22) + 'px'; d.style.top = (r.top - 8) + 'px';
+  document.body.append(d); setTimeout(() => d.remove(), 1000);
+}
+function confetti(n) {
+  if (calm()) return;
+  const c = $('#fx'), x = c.getContext('2d'), dpr = devicePixelRatio || 1, W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cs = getComputedStyle(document.documentElement);
+  const cols = ['--acc', '--gold', '--ok'].map(v => cs.getPropertyValue(v).trim()).concat(['#ffffff', '#FF6F91']);
+  const P = Array.from({length:n}, () => ({x:W/2 + (Math.random() - .5) * W * .35, y:H * .38, vx:(Math.random() - .5) * 13, vy:-Math.random() * 13 - 4,
+    r:Math.random() * 6 + 5, a:Math.random() * 6, va:(Math.random() - .5) * .35, c:cols[Math.floor(Math.random() * cols.length)]}));
+  const t0 = performance.now();
+  (function f(t) { const dt = t - t0; x.clearRect(0, 0, W, H);
+    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.globalAlpha = Math.max(0, 1 - dt / 2300); x.fillStyle = p.c; x.fillRect(-p.r/2, -p.r/4, p.r, p.r/2); x.restore(); }
+    if (dt < 2300) requestAnimationFrame(f); else x.clearRect(0, 0, W, H); })(t0);
+}
+function countUp(el, to) {
+  if (!el) return; if (calm()) { el.textContent = '+' + to + ' XP'; return; }
+  const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = '+' + Math.round(to * (1 - (1-k)**3)) + ' XP'; if (k < 1) requestAnimationFrame(f); })(t0);
+}
+function overlay(html) { const o = $('#ov'); o.innerHTML = `<div class="box">${html}<button class="btn wide" data-act="ovclose">Nice!</button></div>`; o.classList.add('on'); o.querySelector('[data-act=ovclose]').focus(); }
+function levelUp(L) {
+  const lv = levelOf(game().xp);
+  overlay(`<div class="pipw">${pip('cheer')}</div><h2>Level up!</h2><div class="xpbig">Level ${L}</div><p class="mut" style="margin:0 0 14px">You're now a <b style="color:var(--ink)">${esc(lv.title)}</b>. ${lv.need} XP to the next level.</p>`);
+  confetti(160);
+}
+
+// ---------------- themes ----------------
+const SKINS = [['auto','Auto',['#F3F4F6','#0F1114','#FF6B1A']],['ember','Ember',['#0F1114','#1A1D22','#FF6B1A']],['daylight','Daylight',['#F3F4F6','#FFFFFF','#F25C05']],
+  ['ocean','Ocean',['#07131F','#0E2033','#22C3E6']],['forest','Forest',['#0D140F','#152018','#A3E635']],['sakura','Sakura',['#FFF4F6','#FFFFFF','#E0457B']],['grape','Grape',['#120E1A','#1C1628','#B98CFF']]];
+let skin = 'auto'; try { skin = localStorage.getItem('liftlog-skin') || 'auto'; } catch(e) {}
+function applySkin(v) {
+  skin = v; if (v === 'auto') document.documentElement.removeAttribute('data-skin'); else document.documentElement.dataset.skin = v;
+  try { localStorage.setItem('liftlog-skin', v); } catch(e) {}
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--head').trim() || '#15181D';
+}
+const vSkins = () => `<div class="card"><div class="row sp"><h2>Theme</h2><button class="btn ghost small" data-act="skins">Done</button></div>
+  <div class="skins">${SKINS.map(([k, n, c]) => `<button class="skin ${skin === k ? 'on' : ''}" data-act="skin" data-v="${k}"><i>${c.map(x => `<b style="background:${x}"></b>`).join('')}</i>${n}</button>`).join('')}</div></div>`;
+
+// ---------------- views: quests ----------------
+function chRow(c) {
+  const pct = Math.round(100 * c.prog / c.target);
+  return `<div class="ch ${c.done ? 'done' : ''}"><div class="row sp" style="flex-wrap:nowrap"><b>${esc(c.t)}</b>${c.done ? '<span class="chk" aria-label="Done">✓</span>' : '<span class="pill">+100 XP</span>'}</div>
+    <div class="mut" style="font-size:14px;margin-top:2px">${esc(c.d)}</div>
+    <div class="row" style="flex-wrap:nowrap;margin-top:8px"><div class="bar" style="height:8px"><i style="width:${pct}%"></i></div><small class="mut" style="white-space:nowrap">${c.target === 1 ? (c.done ? 'Done' : 'Not yet') : `${c.prog.toLocaleString()} / ${c.target.toLocaleString()}${c.unit ? ' ' + c.unit : ''}`}</small></div></div>`;
+}
+function questCard(t) {
+  const q = questFor(t), ok = q.f(S.days[t] || {});
+  return `<div class="card"><div class="quest ${ok ? 'ok' : ''}"><div class="qi">${icon(q.i)}</div><div><small class="mut">Daily quest</small><div style="font-size:17px;font-weight:600">${esc(q.t())}</div></div>
+    ${ok ? '<span class="chk" aria-label="Done">✓</span>' : '<span class="pill">+20 XP</span>'}</div></div>`;
+}
+function vQuests() {
+  const g = game(), t = today(), ch = chalFor(wkOf(t)), left = 7 - ((new Date().getDay() + 6) % 7);
+  let h = `<div class="card"><div class="hero" style="grid-template-columns:116px minmax(0,1fr)"><div>${pip(ch.every(c => c.done) ? 'cheer' : 'idle')}</div>
+    <div><small class="mut">Level ${g.L}</small><h2 style="font-size:32px;line-height:1.05">${esc(g.title)}</h2>
+    <div class="row" style="margin-top:10px;flex-wrap:nowrap"><div class="bar"><i style="width:${Math.round(100 * g.into / g.need)}%"></i></div></div>
+    <small class="mut">${g.into} / ${g.need} XP · ${g.need - g.into} to level ${g.L + 1}</small></div></div>
+    <div class="stats" style="margin-top:14px"><div class="stat"><div class="num">${g.xp.toLocaleString()}</div><small>total XP</small></div>
+    <div class="stat"><div class="num">${g.streak}</div><small>week streak</small></div><div class="stat"><div class="num">${g.prs}</div><small>personal bests</small></div></div></div>`;
+  h += `<div class="card"><div class="row sp"><h2>This week's challenges</h2><small class="mut">New ones in ${left} day${left > 1 ? 's' : ''}</small></div><div style="margin-top:4px">${ch.map(chRow).join('')}</div></div>`;
+  h += questCard(t);
+  h += `<div class="card"><div class="row sp"><h2>Badges</h2><small class="mut">${g.badges.length} of ${BADGES.length}</small></div>
+    <div class="badges">${BADGES.map(b => `<div class="bdg ${g.badges.includes(b[0]) ? '' : 'off'}">${medal(b[3])}${esc(b[1])}<small>${esc(b[2])}</small></div>`).join('')}</div></div>`;
+  h += `<div class="card"><h2>How to earn XP</h2><ul class="list" style="margin-top:8px">
+    ${[['Each set you tick', XPR.set], ['Finishing a workout', XPR.workout], ['Cardio, per minute', 1], ['A new personal best', XPR.pr], ['Weekly twist', XPR.twist], ['Weigh-in', XPR.kg], ['Posture, protein or step goal', XPR.habit], ['Daily quest', XPR.quest], ['Weekly challenge', XPR.chal]]
+      .map(([a, b]) => `<li><span>${a}</span><b>+${b} XP</b></li>`).join('')}</ul>
+    <p class="mut" style="font-size:14px;margin:8px 0 0">Your week streak grows for every week with 3 or more workouts. Challenges change every Monday, based on what you did the week before.</p></div>`;
+  return h;
+}
+
 function vToday() {
   if (S.draft) return vWorkout();
-  const t = today(), dk = DOW[new Date().getDay()], p = PLAN[dk], day = S.days[t] || {}, wi = weekInfo(), bw = bwOn(t);
+  const t = today(), dk = DOW[new Date().getDay()], p = PLAN[dk], day = S.days[t] || {}, wi = weekInfo(), bw = bwOn(t), g = game();
   const est = p.ex.reduce((a,k)=>a+plannedKcal(k,bw),0), mins = p.ex.reduce((a,k)=>a+EX[k].min,0);
-  const doneToday = S.sessions.filter(s => s.date === t);
+  const doneToday = S.sessions.filter(x => x.date === t);
+  const mood = doneToday.length ? 'cheer' : dk === 'REST' ? 'sleep' : 'idle';
+  const msg = sayFor(doneToday.length ? 'done' : dk === 'REST' ? 'rest' : dk === 'SAT' ? 'sat' : 'idle', t);
   let h = '';
-  if (S.summary) { const s = S.summary;
-    h += `<div class="card" style="border-color:var(--ok)"><div class="row sp"><h2 class="ok">Workout saved</h2><button class="btn ghost small" data-act="closesum">Close</button></div>
-      <div class="stats" style="margin-top:10px"><div class="stat"><div class="num">${s.kcal}</div><small>kcal burned (est.)</small></div><div class="stat"><div class="num">${s.dur}</div><small>minutes</small></div><div class="stat"><div class="num">${s.sets}</div><small>sets done</small></div></div>
-      ${s.prs.length ? `<p style="margin:12px 0 0"><b>New personal bests:</b> ${s.prs.map(esc).join(', ')}</p>` : ''}</div>`; }
-  h += `<div class="card"><div class="row sp"><div><small class="mut">Today</small><h2 style="font-size:28px">${esc(p.n)} · ${esc(p.d)}</h2></div></div>
-    <p class="mut" style="margin:6px 0 12px">${p.ex.length} exercise${p.ex.length>1?'s':''} · ~${mins} min · ~${est} kcal</p>
-    ${doneToday.length ? `<p class="ok" style="margin:0 0 10px;font-weight:600">Done today: ${doneToday.map(s=>esc(PLAN[s.plan]?.d||'Workout')).join(', ')}</p>` : ''}
+  if (S.skinOpen) h += vSkins();
+  h += `<div class="card"><div class="hero"><div>${pip(mood)}</div><div><div class="say">${esc(msg)}</div>
+    <div class="lvl"><span class="pill">Level ${g.L}</span><span style="font-size:15px">${esc(g.title)}</span>${g.streak ? `<span class="pill">${icon('flame', 1)} ${g.streak}-week streak</span>` : ''}</div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><div class="bar"><i style="width:${Math.round(100 * g.into / g.need)}%"></i></div><small class="mut" style="white-space:nowrap">${g.into}/${g.need} XP</small></div></div></div></div>`;
+  h += `<div class="card"><small class="mut">Today</small><h2 style="font-size:28px">${esc(p.n)} · ${esc(p.d)}</h2>
+    <p class="mut" style="margin:6px 0 8px">${p.ex.length} exercise${p.ex.length>1?'s':''} · ~${mins} min · ~${est} kcal</p>
+    <p style="margin:0 0 12px;font-size:14.5px"><b style="color:var(--acc)">This week's twist:</b> ${esc(twistFor(dk, wkOf(t)))}</p>
+    ${doneToday.length ? `<p class="ok" style="margin:0 0 10px;font-weight:600">Done today: ${doneToday.map(x=>esc(PLAN[x.plan]?.d||'Workout')).join(', ')}</p>` : ''}
     <button class="btn wide" data-act="start" data-v="${dk}">Start ${esc(p.d.toLowerCase())}</button>
     <p class="mut" style="margin:14px 0 6px;font-size:14px">Or log a different session:</p>
     <div class="chips">${Object.keys(PLAN).filter(k=>k!==dk).map(k=>`<button class="chip" data-act="start" data-v="${k}">${esc(PLAN[k].n.slice(0,3))} · ${esc(PLAN[k].d)}</button>`).join('')}</div></div>`;
+  h += questCard(t);
+  h += `<div class="card"><div class="row sp"><h2>Challenges</h2><button class="btn ghost small" data-tab="quests">See all</button></div><div style="margin-top:4px">${chalFor(wkOf(t)).map(chRow).join('')}</div></div>`;
   h += `<div class="card"><h2>This week</h2><div class="stats" style="margin-top:10px">
     <div class="stat"><div class="num">${wi.done}<span class="mut" style="font-size:18px">/4</span></div><small>workouts</small></div>
     <div class="stat"><div class="num">${wi.kcal}</div><small>kcal from workouts</small></div>
     <div class="stat"><div class="num">${wi.posture}<span class="mut" style="font-size:18px">/7</span></div><small>posture days</small></div></div></div>`;
-  h += `<div class="card"><div class="row sp"><h2>Weigh-in</h2><small class="mut">${avg7(t) ? '7-day avg '+avg7(t)+' kg' : 'Morning, after the toilet'}</small></div>
+  h += `<div class="card"><div class="row sp"><h2>Weigh-in</h2><small class="mut">${avg7(t) ? '7-day avg '+avg7(t)+' kg' : '+10 XP · morning, after the toilet'}</small></div>
     <div class="row" style="margin-top:10px;flex-wrap:nowrap"><label style="flex:1;position:relative"><input class="f" id="kgin" inputmode="decimal" placeholder="${esc(bwOn(t))}" value="${esc(day.kg ?? '')}" aria-label="Body weight in kg"></label>
     <button class="btn" data-act="savekg">${day.kg ? 'Update' : 'Save'}</button></div></div>`;
-  h += `<div class="card"><h2>Daily habits</h2><div style="margin-top:6px">
+  h += `<div class="card"><div class="row sp"><h2>Daily habits</h2><small class="mut">+15 XP each</small></div><div style="margin-top:6px">
     <label class="habit"><input type="checkbox" data-habit="posture" ${day.posture?'checked':''}><span><b>Posture routine</b><br><small class="mut">Chin tucks, band pull-aparts, wall slides</small></span></label>
     <label class="habit"><input type="checkbox" data-habit="protein" ${day.protein?'checked':''}><span><b>Protein ${S.set.protein} g</b><br><small class="mut">Calories ~${S.set.kcal.toLocaleString()} kcal</small></span></label>
     <label class="habit" style="cursor:default"><span style="flex:1"><b>Steps</b><br><small class="mut">Goal ${S.set.steps.toLocaleString()}</small></span><input class="f" style="width:120px" id="stepsin" inputmode="numeric" placeholder="0" value="${esc(day.steps ?? '')}" aria-label="Steps today"></label>
@@ -472,8 +850,9 @@ function vToday() {
 
 function setRow(e, i, j, s) {
   const lab = e.t==='w' ? (e.u||'kg') : '+kg';
-  if (e.t === 'time') return `<div class="set t3 ${s.d?'done':''}"><span>${j+1}</span><label><input class="f" data-i="${i}" data-s="${j}" data-f="r" inputmode="numeric" value="${esc(s.r)}" placeholder="45" aria-label="Seconds"><i>sec</i></label><button class="tick" data-act="tick" data-i="${i}" data-s="${j}" aria-label="Set done">✓</button></div>`;
-  return `<div class="set ${s.d?'done':''}"><span>${j+1}</span>
+  const jc = S.just === i+'-'+j ? ' just' : '';
+  if (e.t === 'time') return `<div class="set t3 ${s.d?'done':''}${jc}"><span>${j+1}</span><label><input class="f" data-i="${i}" data-s="${j}" data-f="r" inputmode="numeric" value="${esc(s.r)}" placeholder="45" aria-label="Seconds"><i>sec</i></label><button class="tick" data-act="tick" data-i="${i}" data-s="${j}" aria-label="Set done">✓</button></div>`;
+  return `<div class="set ${s.d?'done':''}${jc}"><span>${j+1}</span>
     <label><input class="f" data-i="${i}" data-s="${j}" data-f="w" inputmode="decimal" value="${esc(s.w)}" placeholder="${e.t==='w'?'kg':'0'}" aria-label="Weight"><i>${esc(lab.split(' ')[0])}</i></label>
     <label><input class="f" data-i="${i}" data-s="${j}" data-f="r" inputmode="numeric" value="${esc(s.r)}" placeholder="${esc(String(e.r).split(/[- ]/)[0])}" aria-label="Reps"><i>reps</i></label>
     <button class="tick" data-act="tick" data-i="${i}" data-s="${j}" aria-label="Set done">✓</button></div>`;
@@ -495,9 +874,11 @@ function vWorkout() {
   let h = `<div class="card"><div class="row sp"><div><small class="mut">In progress</small><h2 style="font-size:26px">${esc(p.d)}</h2></div>
     <div style="text-align:right"><div class="num" style="font-size:28px;color:var(--acc)" id="livek">${kcal}</div><small class="mut">kcal so far</small></div></div>
     <div class="row" style="margin-top:10px;flex-wrap:nowrap"><label style="flex:1"><small class="mut">Date</small><input class="f" type="date" id="ddate" value="${esc(D.date)}" max="${today()}"></label></div></div>`;
+  h += `<div class="exc twist ${D.twist ? 'done' : ''}"><div class="exh"><div><b>Weekly twist</b><small>${esc(twistFor(D.plan, wkOf(D.date)))}</small></div><span class="kc">+30 XP</span></div>
+    <div class="set ${D.twist ? 'done' : ''}" style="grid-template-columns:minmax(0,1fr) 52px"><span style="text-align:left;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;color:var(--mut)">${D.twist ? 'Twist done. Nice!' : 'Optional. Tick it if you did it.'}</span><button class="tick" data-act="twist" aria-label="Twist done">✓</button></div></div>`;
   D.items.forEach((it, i) => {
     const e = EX[it.k];
-    h += `<div class="exc"><div class="exh"><div><b>${esc(e.n)}</b><small>${e.t==='c' ? esc(e.r) : `${e.s} × ${esc(e.r)}${e.rest?' · rest '+e.rest+'s':''}`}</small></div><span class="kc">~${itemKcal(it,bw) || plannedKcal(it.k,bw)} kcal</span></div>
+    h += `<div class="exc" id="ex${i}"><div class="exh"><div><b>${esc(e.n)}</b><small>${e.t==='c' ? esc(e.r) : `${e.s} × ${esc(e.r)}${e.rest?' · rest '+e.rest+'s':''}`}</small></div><span class="kc">~${itemKcal(it,bw) || plannedKcal(it.k,bw)} kcal</span></div>
       <div class="last">${esc(lastText(it.k))}</div>`;
     if (e.t === 'c') {
       h += `<div class="set ${it.d?'done':''}"><span>·</span><label><input class="f" data-i="${i}" data-f="min" inputmode="decimal" value="${esc(it.min)}" placeholder="${e.min}" aria-label="Minutes"><i>min</i></label>
@@ -615,8 +996,12 @@ function render() {
   if (due && S.tab !== 'history') h += `<div class="banner">It's been a while since your last backup. <button class="btn ghost small" style="margin-left:6px" data-act="gobackup">Back up now</button></div>`;
   if (S.err) h += `<div class="banner">${esc(S.err)}</div>`;
   if (['pass','token','repo'].includes(S.ss)) h += `<div class="banner">${esc(syncText())}. Check the GitHub sync settings on the History tab.</div>`;
-  h += {today:vToday, weight:vWeight, progress:vProgress, history:vHistory}[S.tab]();
-  const sy = scrollY; $('#app').innerHTML = h; scrollTo(0, sy);
+  if (S.skinOpen && S.tab !== 'today') h += vSkins();
+  h += {today:vToday, quests:vQuests, weight:vWeight, progress:vProgress, history:vHistory}[S.tab]();
+  const app = $('#app'), changed = S.lastTab !== S.tab; S.lastTab = S.tab;
+  const sy = scrollY; app.innerHTML = h; scrollTo(0, sy);
+  if (changed) { app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); clearTimeout(render.t); render.t = setTimeout(() => app.classList.remove('enter'), 700); }
+  S.just = ''; updateDock();
 }
 
 // ---------------- workout actions ----------------
@@ -630,6 +1015,7 @@ function startWorkout(pk) {
     return {k, sets: Array.from({length:n}, (_,j) => ({w: ls[j] ? (ls[j].w ?? '') : (ls[0]?.w ?? ''), r: ls[j] ? ls[j].r : '', d:false}))};
   })};
   S.summary = null; S.conf = ''; saveDraft(); render(); scrollTo(0,0);
+  toast(`Let's go! Weekly twist: ${esc(twistFor(pk, wkOf(date)))}`);
 }
 async function finish() {
   const D = S.draft, bw = bwOn(D.date);
@@ -643,36 +1029,82 @@ async function finish() {
   const sess = {date: D.date, plan: D.plan, ts: Date.now(), dur: Math.max(1, Math.round(num($('#ddur')?.value) || (Date.now()-D.start)/60000)), bw,
     kcal: items.reduce((a,it)=>a+it.kcal,0), items: items.map(it => EX[it.k].t==='c' ? {k:it.k, min:num(it.min), km:num(it.km), d:true, kcal:it.kcal}
       : {k:it.k, kcal:it.kcal, sets: it.sets.filter(s=>s.d).map(s=>({w:num(s.w), r:num(s.r), d:true}))})};
+  if (D.twist) sess.twist = true;
   const id = 's' + sess.ts;
+  if (!S.base) S.base = gsnap();
   S.sessions = [{id, ...sess}, ...S.sessions.filter(s=>s.id!==id)];
-  S.summary = {kcal: sess.kcal, dur: sess.dur, sets: sess.items.reduce((a,it)=>a+(it.sets?.length||1),0), prs};
-  S.draft = null; saveDraft(); stopTimer(); render(); scrollTo(0,0);
+  S.ver++; S.finishing = true; const out = checkProgress(); S.finishing = false;
+  const nsets = sess.items.reduce((a,it)=>a+(it.sets?.length||0),0), ch = chalFor(wkOf(today()));
+  S.draft = null; saveDraft(); S.tab = 'today'; render(); scrollTo(0,0);
   write('sessions/'+id, sess);
+  overlay(`<div class="pipw">${pip('cheer')}</div><h2>${esc(sayFor('done', id))}</h2><div class="xpbig" id="xpc">+0 XP</div>
+    <ul><li><span>Calories burned (est.)</span><b>${sess.kcal} kcal</b></li><li><span>Time</span><b>${sess.dur} min</b></li><li><span>Sets</span><b>${nsets}</b></li>
+    ${prs.map(p => `<li><span>New best: ${esc(p)}</span><b>+${XPR.pr} XP</b></li>`).join('')}
+    ${sess.twist ? `<li><span>Weekly twist</span><b>+${XPR.twist} XP</b></li>` : ''}
+    ${out.chal.map(c => `<li><span>Challenge: ${esc(ch.find(x => x.id === c)?.t || '')}</span><b>+${XPR.chal} XP</b></li>`).join('')}
+    ${out.badges.map(b => `<li><span>Badge: ${esc(BADGES.find(x => x[0] === b)[1])}</span><b>New!</b></li>`).join('')}
+    ${out.lvl ? `<li><span>Level up!</span><b>Level ${out.lvl}</b></li>` : ''}</ul>`);
+  countUp($('#xpc'), out.xp); confetti(out.lvl ? 180 : 130);
 }
 
-// rest timer
-let tEnd = 0, tInt = 0;
-function startTimer(sec) { tEnd = Date.now() + sec*1000; $('#timer').style.display = 'flex'; clearInterval(tInt); tick(); tInt = setInterval(tick, 250); }
-function stopTimer() { clearInterval(tInt); $('#timer').style.display = 'none'; }
-function tick() { const left = Math.max(0, Math.ceil((tEnd-Date.now())/1000));
-  $('#tleft').textContent = Math.floor(left/60)+':'+pad(left%60);
-  if (left <= 0) { stopTimer(); try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch(e) {} } }
+// ---------------- working / resting dock ----------------
+function nextSet() {
+  for (const [i, it] of S.draft.items.entries()) { const e = EX[it.k];
+    if (e.t === 'c') { if (!it.d) return {i, txt:`${e.n} · ${e.r}`}; continue; }
+    const j = it.sets.findIndex(x => !x.d); if (j < 0) continue; const x = it.sets[j];
+    const load = e.t === 'time' ? (x.r ? x.r + ' s' : '') : [num(x.w) ? (e.t === 'w' ? num(x.w) + ' kg' : '+' + num(x.w) + ' kg') : '', x.r ? '× ' + x.r : ''].filter(Boolean).join(' ');
+    return {i, txt:`Set ${j+1} of ${it.sets.length} · ${e.n}${load ? ' · ' + load : ''}`}; }
+  return null;
+}
+function progressFrac() { let a = 0, b = 0; for (const it of S.draft.items) { if (EX[it.k].t === 'c') { b++; if (it.d) a++; } else { b += it.sets.length; a += it.sets.filter(x => x.d).length; } } return b ? a / b : 0; }
+let dockState = '';
+function updateDock() {
+  const d = $('#dock'), D = S.draft;
+  document.body.classList.toggle('docked', !!D);
+  if (!D) { d.style.display = 'none'; dockState = ''; return; }
+  d.style.display = 'block';
+  let left = D.restEnd ? Math.ceil((D.restEnd - Date.now()) / 1000) : 0;
+  if (D.restEnd && left <= 0) { D.restEnd = 0; saveDraft(); d.classList.add('go'); setTimeout(() => d.classList.remove('go'), 1600);
+    try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch(e) {} }
+  const nx = nextSet(), st = left > 0 ? 'rest' : nx ? 'work' : 'done';
+  if (st !== dockState) { dockState = st; d.classList.toggle('rest', st === 'rest');
+    d.innerHTML = `<div class="in"><div data-act="godock" style="cursor:pointer">${pip(st === 'rest' ? 'rest' : st === 'work' ? 'lift' : 'cheer')}</div>
+      <div data-act="godock" style="cursor:pointer;min-width:0"><div class="st"><span class="dot"></span><span id="dst"></span></div><div class="big" id="dbig"></div><div class="nx" id="dnx"></div></div>
+      <div class="row" style="flex-wrap:nowrap;gap:6px">${st === 'rest' ? '<button data-act="t30">+30s</button><button data-act="tskip">Skip</button>' : st === 'done' ? '<button data-act="gofinish">Finish</button>' : ''}</div>
+      <div class="rb"><i id="drb"></i></div></div>`; }
+  const el = Math.max(0, Math.floor((Date.now() - D.start) / 1000));
+  $('#dst').textContent = st === 'rest' ? 'Resting' : st === 'work' ? 'Working' : 'All sets done!';
+  $('#dbig').textContent = st === 'rest' ? fmtT(left) : fmtT(el);
+  $('#dnx').textContent = st === 'rest' ? (nx ? 'Up next: ' + nx.txt : 'That was the last one!') : st === 'work' ? nx.txt : 'Tap Finish to save and collect your XP';
+  $('#drb').style.width = (st === 'rest' ? 100 * left / (D.restTotal || 60) : 100 * progressFrac()) + '%';
+}
+setInterval(updateDock, 500);
 
 // ---------------- events ----------------
 document.addEventListener('click', ev => {
   const tb = ev.target.closest('[data-tab]');
   if (tb) { S.tab = tb.dataset.tab; S.conf=''; S.err=''; render(); scrollTo(0,0); return; }
+  if (ev.target === $('#ov')) { $('#ov').classList.remove('on'); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, v = b.dataset.v, i = +b.dataset.i, j = +b.dataset.s;
   if (a !== 'discard' && a !== 'delkg' && a !== 'delsess' && a !== 'scoff') S.conf = '';
   if (a === 'start') startWorkout(v);
-  else if (a === 'tick') { const s = S.draft.items[i].sets[j]; s.d = !s.d; saveDraft(); if (s.d && EX[S.draft.items[i].k].rest) startTimer(EX[S.draft.items[i].k].rest); render(); }
-  else if (a === 'tickc') { const it = S.draft.items[i]; it.d = !it.d; if (it.d && !it.min) it.min = EX[it.k].min; saveDraft(); render(); }
+  else if (a === 'tick') { const D = S.draft, s = D.items[i].sets[j], e = EX[D.items[i].k]; s.d = !s.d;
+    if (s.d) { S.just = i+'-'+j; if (e.rest) { D.restEnd = Date.now() + e.rest*1000; D.restTotal = e.rest; } } else D.restEnd = 0;
+    saveDraft(); render(); if (s.d) xpFloat($(`[data-act=tick][data-i="${i}"][data-s="${j}"]`), '+' + XPR.set + ' XP'); }
+  else if (a === 'tickc') { const it = S.draft.items[i]; it.d = !it.d; if (it.d && !it.min) it.min = EX[it.k].min; saveDraft(); render();
+    if (it.d) xpFloat($(`[data-act=tickc][data-i="${i}"]`), '+' + Math.min(60, Math.round(num(it.min))) + ' XP'); }
+  else if (a === 'twist') { S.draft.twist = !S.draft.twist; saveDraft(); render(); if (S.draft.twist) { xpFloat($('[data-act=twist]'), '+' + XPR.twist + ' XP'); confetti(40); } }
+  else if (a === 'godock') { if (S.tab !== 'today') { S.tab = 'today'; render(); } const nx = nextSet(); if (nx) setTimeout(() => $('#ex' + nx.i)?.scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block:'center'}), 30); }
+  else if (a === 'gofinish') { if (S.tab !== 'today') { S.tab = 'today'; render(); } setTimeout(() => $('[data-act=finish]')?.scrollIntoView({behavior:'smooth', block:'center'}), 30); }
+  else if (a === 'ovclose') { $('#ov').classList.remove('on'); }
+  else if (a === 'skins') { S.skinOpen = !S.skinOpen; render(); if (S.skinOpen) scrollTo(0, 0); }
+  else if (a === 'skin') { applySkin(v); render(); }
   else if (a === 'addset') { const ss = S.draft.items[i].sets, l = ss[ss.length-1] || {}; ss.push({w:l.w ?? '', r:l.r ?? '', d:false}); saveDraft(); render(); }
   else if (a === 'finish') finish();
-  else if (a === 'discard') { if (S.conf === 'discard') { S.draft = null; S.conf=''; saveDraft(); stopTimer(); } else S.conf = 'discard'; render(); }
-  else if (a === 't30') tEnd += 30000;
-  else if (a === 'tskip') stopTimer();
+  else if (a === 'discard') { if (S.conf === 'discard') { S.draft = null; S.conf=''; saveDraft(); } else S.conf = 'discard'; render(); }
+  else if (a === 't30') { if (S.draft?.restEnd) { S.draft.restEnd += 30000; S.draft.restTotal = (S.draft.restTotal || 60) + 30; saveDraft(); updateDock(); } }
+  else if (a === 'tskip') { if (S.draft) { S.draft.restEnd = 0; saveDraft(); updateDock(); } }
   else if (a === 'closesum') { S.summary = null; render(); }
   else if (a === 'savekg') { const kg = num($('#kgin').value); if (kg > 30 && kg < 300) { saveDay(today(), {kg: r1(kg)}); S.err=''; } else S.err = 'Enter your weight in kg, like 84.6.'; render(); }
   else if (a === 'delkg') { if (S.conf === 'kg'+v) { saveDay(v, {kg:null}); S.conf=''; } else S.conf = 'kg'+v; render(); }
@@ -715,7 +1147,7 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
-  if (t.dataset.habit) saveDay(today(), {[t.dataset.habit]: t.checked || null});
+  if (t.dataset.habit) { saveDay(today(), {[t.dataset.habit]: t.checked || null}); render(); }
   else if (t.id === 'exsel') { S.ex = t.value; S.metric = 0; render(); }
   else if (t.id === 'ddate' && S.draft && t.value) { S.draft.date = t.value; saveDraft(); }
   else if (t.id === 'importf' && t.files[0]) { t.files[0].text().then(txt => {
@@ -724,8 +1156,10 @@ document.addEventListener('change', ev => {
       catch(e) { S.err = "That file isn't a Lift Log backup."; }
       render(); }); }
 });
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'kgin') $('[data-act=savekg]')?.click(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'kgin') $('[data-act=savekg]')?.click(); if (ev.key === 'Escape') $('#ov').classList.remove('on'); });
 setInterval(() => { if (S.draft && S.tab==='today' && document.activeElement?.id !== 'ddur') { const d = $('#ddur'); if (d && S.draft.dur == null) d.value = Math.max(1, Math.round((Date.now()-S.draft.start)/60000)); } }, 30000);
+applySkin(skin);
+S.base = gsnap();
 render();
 }
 </script>
